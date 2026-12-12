@@ -134,6 +134,8 @@ function updateSound(){
  sound.textContent=enabled?label('Звук включен','Sound on'):label('Без звук','Sound off')
  sound.setAttribute('aria-pressed',String(enabled))
 }
+const preview=byId('ticket-preview')
+const ticketImage=byId('ticket-image')
 function render(){
  deck=cards[lang]
  document.documentElement.lang=lang
@@ -150,7 +152,10 @@ function render(){
   return
  }
  paint(current)
- if(!paper.hidden)paper.textContent=deck[current][1]
+ if(!paper.hidden){
+  paper.textContent=deck[current][1]
+  prepareTicket()
+ }
  draw.textContent=paper.hidden?label('Изтегли късмет','Draw a fortune'):label('Изтегли отново','Draw again')
 }
 toggle.onclick=()=>{
@@ -161,6 +166,7 @@ toggle.onclick=()=>{
 render()
 Promise.all([...sheets.map(image=>image.decode()),document.fonts.load('700 82px Caveat').catch(()=>{})]).then(()=>{
  ready=true
+ if(seen.length)paper.hidden=save.hidden=false
  render()
  draw.disabled=false
 }).catch(()=>{
@@ -196,10 +202,38 @@ function recordAction(action){
   keepalive:true
  }).catch(()=>{}) // A blocked request must never interrupt the draw or save.
 }
+async function playDrum(target){
+ const steps=8
+ const half=document.createElement('canvas')
+ half.width=800
+ half.height=600
+ half.setAttribute('aria-hidden','true')
+ async function flip(top,duration){
+  const ctx=half.getContext('2d')
+  ctx.drawImage(card,0,top?0:-600)
+  half.style.cssText='position:absolute;left:7px;width:calc(100% - 14px);z-index:1'
+  half.style.top=top?'7px':'50%'
+  half.style.transformOrigin=top?'bottom':'top'
+  card.parentElement.append(half)
+  try{
+   const angles=top?[0,-90]:[90,0]
+   await half.animate(angles.map(angle=>({transform:'rotateX('+angle+'deg)'})),duration).finished
+  }finally{
+   half.remove()
+  }
+ }
+ for(let i=1;i<=steps && !document.hidden;i++){
+  const duration=42+i*i
+  await flip(true,duration)
+  paint(i===steps?target:(current+i)%deck.length)
+  tick(260+i*12)
+  await flip(false,duration)
+ }
+}
 draw.onclick=async()=>{
  toggle.disabled=true
  draw.disabled=true
- save.hidden=paper.hidden=true
+ preview.hidden=save.hidden=paper.hidden=true
  if(enabled&&window.AudioContext){
   try{audio ||= new AudioContext();audio.resume()}catch{}
  }
@@ -207,50 +241,35 @@ draw.onclick=async()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const frame=card.parentElement
  if(frame.getBoundingClientRect().top<0){
-  frame.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'})
+  frame.scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'})
  }
- const steps=reduced?1:10
- for(let i=1;i<=steps;i++){
-  const duration=85+i*i*2
-  if(!reduced){
-   const flap=document.createElement('canvas')
-   flap.width=800
-   flap.height=600
-   flap.getContext('2d').drawImage(card,0,0)
-   flap.style.cssText='position:absolute;top:7px;left:7px;width:calc(100% - 14px);transform-origin:bottom;z-index:1'
-   card.parentElement.append(flap)
-   const flip=flap.animate([{transform:'rotateX(0)'},{transform:'rotateX(-90deg)'}],duration/2)
-   await flip.finished
-   flap.remove()
+ try{
+  if(!reduced && typeof card.animate==='function'){
+   try{await playDrum(target)}catch{
+    // A canceled animation should still reveal the selected card.
+   }
   }
-  paint(i===steps?target:(current+i)%deck.length)
-  if(!reduced){
-   tick(260+i*12)
-   const bottom=document.createElement('canvas')
-   bottom.width=800
-   bottom.height=600
-   bottom.getContext('2d').drawImage(card,0,-600)
-   bottom.style.cssText='position:absolute;top:50%;left:7px;width:calc(100% - 14px);transform-origin:top'
-   card.parentElement.append(bottom)
-   await bottom.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0)'}],duration/2).finished
-   bottom.remove()
+  current=target
+  paint(current)
+  seen.push(current)
+  try{localStorage.setItem('kuker-draws-v1',JSON.stringify(seen))}catch{}
+  paper.textContent=deck[current][1]
+  paper.hidden=false
+  draw.textContent=label('Изтегли отново','Draw again')
+  recordAction("draw")
+  if(!reduced && paper.animate){
+   paper.animate([{transform:'translateY(-100%)'},{transform:'translateY(0)'}],400)
   }
+  prepareTicket()
+  save.hidden=false
+  save.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'})
+  tick(880)
+ }finally{
+  toggle.disabled=false
+  draw.disabled=false
  }
- current=target
- seen.push(current)
- try{localStorage.setItem('kuker-draws-v1',JSON.stringify(seen))}catch{}
- tick(880)
- paper.textContent=deck[current][1]
- paper.hidden=false
- if(!reduced)await paper.animate([{transform:'translateY(-100%)'},{transform:'translateY(0)'}],500).finished
- save.hidden=false
- recordAction("draw")
- draw.textContent=label('Изтегли отново','Draw again')
- toggle.disabled=false
- draw.disabled=false
- save.scrollIntoView({block:'nearest',behavior:reduced?'instant':'smooth'})
 }
-save.onclick=()=>{
+function prepareTicket(){
  const ticket=document.createElement('canvas')
  ticket.width=800
  ticket.height=1560
@@ -273,12 +292,15 @@ save.onclick=()=>{
  ctx.fillText(line.trim(),400,y)
  ctx.font='bold 24px Arial'
  ctx.fillText('A02X STUDIO   ✦   '+label('КУКЕРСКИ КЪСМЕТ','KUKER FORTUNE'),400,1510)
- const link=document.createElement('a')
- link.download='Kuker-'+(current+1)+'.png'
- link.href=ticket.toDataURL()
- document.body.append(link)
- link.click()
- link.remove()
- recordAction("download_requested")
+ save.download='Kuker-'+(current+1)+'-'+lang+'.png'
+ save.href=ticket.toDataURL('image/png')
+ byId('hint').textContent=label('Ако изтеглянето не започне, задръж пръст върху билетчето, за да го запазиш.','If the download doesn’t start, press and hold the ticket to save it.')
+ ticketImage.alt=deck[current].join(' ')
+ if(!preview.hidden)ticketImage.src=save.href
 }
-
+save.onclick=()=>{
+ recordAction('download_requested')
+ ticketImage.src=save.href
+ preview.hidden=false
+ preview.scrollIntoView({block:'start',behavior:'auto'})
+}
