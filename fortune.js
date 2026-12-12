@@ -104,6 +104,14 @@ function tick(freq){
  wave.start()
  wave.stop(audio.currentTime+.13)
 }
+function recordAction(action){
+ fetch('/api/fortune-action', {
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({action}),
+  keepalive:true
+ }).catch(()=>{}) // A blocked request must never interrupt the draw or save.
+}
 draw.onclick=async()=>{
  draw.disabled=true
  save.hidden=paper.hidden=true
@@ -145,6 +153,7 @@ draw.onclick=async()=>{
  paper.hidden=false
  if(!reduced)await paper.animate([{transform:'translateY(-100%)'},{transform:'translateY(0)'}],500).finished
  save.hidden=false
+ recordAction("draw")
  draw.textContent='Изтегли отново'
  draw.disabled=false
  save.scrollIntoView({block:'nearest',behavior:reduced?'instant':'smooth'})
@@ -176,5 +185,6 @@ save.onclick=()=>{
  link.download='Kuker-'+(current+1)+'.png'
  link.href=ticket.toDataURL()
  link.click()
+ recordAction("download_requested")
 }
 
