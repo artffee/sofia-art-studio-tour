@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кукерски късмет · A02X Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#28231f;background:radial-gradient(ellipse at 50% 30%,#fff9ec,#e7dcc6);min-height:100svh;text-align:center;font-family:Georgia,serif}
+header{margin:auto;max-width:1120px;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;font: bold 15px Arial;letter-spacing:2px}
+button{cursor:pointer;color:inherit;font:inherit;background:none;border:0}
+#sound{font:14px Arial;border:1px solid #62564966;border-radius:30px;padding:9px 15px}
+h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.05em;margin:1vh 0 22px;font-weight:normal}
+main{width:min(90vw,390px,52vh);margin:auto;padding-bottom:48px}
+section{position:relative;padding:16px 10% 24px;border:4px solid #38231b;border-radius:32px 32px 13px 13px;background:repeating-linear-gradient(88deg,#ffffff06 0 2px,#0001 3px 4px,transparent 6px 12px),linear-gradient(100deg,#66331e,#a85c34 32%,#683620 88%,#49271c);box-shadow:inset 0 0 0 3px #be8155,inset 0 0 0 7px #532e20,0 8px #2b1912,0 21px 30px #4c2b2155}
+b{display:block;color:#ffdc95;letter-spacing:7px;margin:0 -8% 11px;text-shadow:0 2px #321}
+figure{margin:0;border:6px ridge #cc9b58;background:#151617;border-radius:12px;padding:7px;box-shadow:0 0 0 4px #311b13,inset 0 0 10px black;position:relative;perspective:600px}
+canvas{display:block;width:100%;border-radius:4px}
+figure:after{content:'';position:absolute;left:0;right:0;top:50%;height:3px;background:#100e0c;box-shadow:0 1px #fff4,0 -3px 6px #0007}
+#draw{margin:20px 0 0;padding:13px 4px;width:100%;border-radius:10px;background:linear-gradient(#dd4930,#aa2416);color:#fff3d4;font:bold 17px Georgia;border:2px solid #f09255;box-shadow:0 5px #651d14,0 6px 0 3px #331e16}
+#draw:active,#draw:disabled{transform:translateY(4px);box-shadow:0 1px #651d14}
+#slot{background:#1b100c;border:3px ridge #c69256;height:12px;margin:19px -3% 0;border-radius:8px}
+article{position:relative;margin:-31px auto 0;width:74%;overflow:hidden}
+#paper{background:#fffcf0;padding:20px 14px 26px;clip-path:polygon(0 0,100% 0,100% 98%,95% 100%,90% 98%,85% 100%,80% 98%,75% 100%,70% 98%,65% 100%,60% 98%,55% 100%,50% 98%,45% 100%,40% 98%,35% 100%,30% 98%,25% 100%,20% 98%,15% 100%,10% 98%,5% 100%,0 98%);font:16px/1.45 monospace}
+#save{margin-top:16px;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none}
+@media(max-width:500px){main{width:min(90vw,350px)}header{padding:14px 5%}}
+</style>
+<header><a href="./" style="color:inherit;text-decoration:none">← A02X STUDIO</a><button id="sound" aria-pressed="true">Звук включен</button></header>
+<h1>Кукерски късмет</h1>
+<main>
+<section>
+<b>✦ ─ ◆ ─ ✦</b>
+<figure><canvas id="card" width="600" height="720" role="img"></canvas></figure>
+<button id="draw">Изтегли късмет</button>
+<div id="slot"></div>
+</section>
+<article aria-live="polite"><div id="paper" hidden></div></article>
+<button id="save" hidden>Запази билетчето ↓</button>
+</main>
+<script src="./fortune.js"></script>
+</html>
