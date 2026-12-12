@@ -205,6 +205,10 @@ draw.onclick=async()=>{
  }
  const target=nextCard()
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const frame=card.parentElement
+ if(frame.getBoundingClientRect().top<0){
+  frame.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'})
+ }
  const steps=reduced?1:10
  for(let i=1;i<=steps;i++){
   const duration=85+i*i*2
@@ -272,7 +276,9 @@ save.onclick=()=>{
  const link=document.createElement('a')
  link.download='Kuker-'+(current+1)+'.png'
  link.href=ticket.toDataURL()
+ document.body.append(link)
  link.click()
+ link.remove()
  recordAction("download_requested")
 }
 

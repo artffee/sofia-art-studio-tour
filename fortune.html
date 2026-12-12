@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bg">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кукерски късмет · A02X Studio</title>
 <script>
  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -29,7 +29,6 @@ article{position:relative;margin:-31px auto 0;width:74%;overflow:hidden}
 #paper{background:#fffcf0;padding:20px 14px 26px;clip-path:polygon(0 0,100% 0,100% 98%,95% 100%,90% 98%,85% 100%,80% 98%,75% 100%,70% 98%,65% 100%,60% 98%,55% 100%,50% 98%,45% 100%,40% 98%,35% 100%,30% 98%,25% 100%,20% 98%,15% 100%,10% 98%,5% 100%,0 98%);font:16px/1.45 monospace}
 #save{margin-top:16px;text-decoration:underline;text-underline-offset:4px}
 [hidden]{display:none}
-@media(max-width:500px){main{width:min(90vw,350px)}header{padding:14px 5%}}
 figure:after{display:none}
 canvas{border-radius:5% / 3.33%}
 main{width:min(92vw,410px,48svh);min-width:min(310px,92vw)}
@@ -42,7 +41,52 @@ header{gap:4px;letter-spacing:1px}
 #about a{color:#812719}
 #about p{margin:8px 0}
 main{padding-bottom:0}
-@media(max-width:390px){header{font-size:12px}#sound{font-size:12px;padding:8px}#lang{margin-right:0}}
+@media (max-width: 700px), (max-height: 540px) and (orientation: landscape) {
+ body{
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background-attachment:scroll;
+ }
+ header{padding:6px 12px;font-size:13px;letter-spacing:.5px;gap:6px}
+ header a,button,#visit{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:46px;touch-action:manipulation;
+ }
+ #lang,#sound{margin-right:0;min-width:46px;padding:0 10px;font-size:13px;border:1px solid #62564966;border-radius:24px}
+ h1{font-size:clamp(34px,5.4svh,48px);margin:2px 0 12px}
+ main{width:min(94%,410px,calc(66svh - 116px));min-width:min(94%,246px)}
+ section{padding:20px 16px 24px;border-radius:23px 23px 13px 13px}
+ section b{display:none}
+ figure{border-width:4px;scroll-margin:10px}
+ #draw{margin-top:16px;min-height:52px;font-size:28px}
+ #slot{margin:17px 0 0}
+ article{width:calc(100% - 58px)}
+ article:has(#paper[hidden]){margin:0}
+ #paper{font-size:clamp(22px,6.1vw,26px);padding:16px 10px 24px}
+ #save{
+  width:calc(100% - 48px);margin-top:12px;padding:10px;
+  background:#36231a;color:#fff4d7;border-radius:10px;text-decoration:none;
+  font:700 18px Georgia;scroll-margin-bottom:16px;
+ }
+ #about{margin-top:28px;padding-bottom:24px}
+ #about p{font-size:16px}
+}
+@media (max-width:350px){
+ header{padding:4px 8px;gap:4px;font-size:12px}
+ #sound{padding:0 7px;font-size:12px}
+}
+@media (orientation:landscape) and (max-height:540px) and (min-width:500px){
+ header{padding-block:2px}
+ h1{font-size:32px;margin:0 0 6px}
+ main{width:min(94%,810px);display:grid;grid-template-columns:42% 1fr;column-gap:4%;align-items:center}
+ section{display:contents}
+ figure{min-width:0;width:min(100%,calc(66svh - 54px));margin:auto;grid-area:1/1/4/2}
+ #draw{grid-area:1/2;margin:0}
+ #slot{display:none}
+ article{grid-area:2/2;width:100%;margin:12px 0 0}
+ #paper{font-size:22px;padding:10px}
+ #save{grid-area:3/2;width:100%;margin-top:8px}
+}
+[hidden]{display:none!important}
 </style>
 <header><a href="./" style="color:inherit;text-decoration:none">← A02X STUDIO</a><button id="lang">EN</button><button id="sound" aria-pressed="true">Звук включен</button></header>
 <h1>Кукерски късмет</h1>
@@ -62,6 +106,6 @@ main{padding-bottom:0}
 <p id="studio">В софийското ателие A02X Studio им дадохме и друга задача — да ти изтеглят късмет с усмивка.</p>
 <a id="visit" href="/#tour">Разгледай арт обиколката в София →</a>
 </footer>
-<script src="./fortune.js?v=friends1"></script>
+<script src="./fortune.js?v=mobile1"></script>
 </html>
 
