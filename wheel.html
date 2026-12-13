@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="bg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колело на късмета · A02X Studio</title>
+<meta name="description" content="Завърти кукерското колело на A02X Studio. Spin for a playful Kuker fortune in Bulgarian or English.">
+<link rel="canonical" href="https://a02xstudio.com/wheel">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#231e18;background:linear-gradient(125deg,#ecd7bd,transparent 36%,#fff5df88 55%,transparent 75%),#f7ebd8;font:17px/1.4 Arial,sans-serif;min-height:100svh;text-align:center}
+header{margin:auto;max-width:1080px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #39251633}
+a,button{color:inherit;font:bold 14px Arial;letter-spacing:1px;cursor:pointer;text-decoration:none}
+button{border:0;background:none;padding:0}
+#language{border:1px solid;border-radius:30px;padding:11px 16px}
+main{padding:0 12px 24px}
+h1{font:900 clamp(22px,6.6vw,42px)/1.1 Arial;letter-spacing:-.04em;margin:20px auto 16px;text-transform:uppercase}
+#game{position:relative;display:block;width:min(94vw,55svh,510px);margin:auto;touch-action:manipulation;border-radius:50%;filter:drop-shadow(0 10px 9px #50230035)}
+svg{display:block;width:100%;overflow:visible}
+#disc{transform-origin:250px 250px}
+text{font:900 24px Arial;fill:#ffedce;letter-spacing:0}
+#spin{background:#b12b16;color:white;font-size:16px;text-transform:uppercase;padding:16px 35px;border-radius:40px;box-shadow:0 4px #77200f;margin:6px auto 18px}
+#spin:active{transform:translateY(3px);box-shadow:none}
+#spin:disabled{background:#763425}
+#result{max-width:440px;margin:18px auto 6px;min-height:76px;font:20px/1.25 Georgia,serif;text-wrap:balance}
+strong{display:block;color:#a62615;font:bold 16px Arial;letter-spacing:2px;margin-bottom:5px}
+footer a{text-decoration:underline;text-underline-offset:4px;font-size:13px}
+:focus-visible{outline:3px solid #05727b;outline-offset:4px}
+</style>
+<header><a href="/">← A02X STUDIO</a><button id="language">EN</button></header>
+<main>
+<h1>Колело на късмета</h1>
+<button id="game" aria-label="Завърти">
+<svg viewBox="0 0 500 500" aria-hidden="true">
+<defs>
+<radialGradient id="gold" cx=".3" cy=".2"><stop stop-color="#fffad5"/><stop offset=".55" stop-color="#eab258"/><stop offset="1" stop-color="#85400b"/></radialGradient>
+<linearGradient id="oak" x2="1" y2="1"><stop stop-color="#c78742"/><stop offset=".48" stop-color="#ffe2ae"/><stop offset="1" stop-color="#af642b"/></linearGradient>
+<path id="horn" d="M206 216Q152 149 238 99Q203 155 249 205Z"/>
+<clipPath id="cut"><use href="#horn"/></clipPath>
+<g id="striped"><use href="#horn" fill="#ffebc8"/><path clip-path="url(#cut)" stroke="#191817" stroke-width="15" d="M170 127L240 147M170 165L245 174"/></g>
+</defs>
+<g id="disc"><circle cx="250" cy="250" r="248" fill="url(#oak)"/><circle cx="250" cy="250" r="239" fill="#201e1c"/><g id="slices"></g></g>
+<g style="filter:drop-shadow(2px 5px 3px #0008)">
+<use href="#striped"/><use href="#striped" transform="translate(500 20) scale(-1 1)"/>
+<path fill="#d63b1c" d="M165 233L208 193L199 181L232 195L239 168L253 191L273 174L272 195L307 184L298 201L334 229L311 226L330 271L308 257L320 309L297 290L294 336L276 319L251 391L233 329L219 353L210 302L180 328L193 277L166 291L187 243Z"/>
+<g fill="#ffeac5"><circle cx="222" cy="231" r="22"/><circle cx="277" cy="235" r="15"/></g>
+<g fill="#191716"><circle cx="230" cy="232" r="9"/><circle cx="273" cy="230" r="5"/><path d="M201 262L222 278L235 268L249 281L264 269L278 277L298 259Q253 361 201 262"/></g>
+<path stroke="#fff1d2" stroke-width="10" d="M226 287l-3 13M247 292v17M270 286l4 14"/>
+<circle cx="250" cy="250" r="12" fill="url(#gold)"/></g>
+<path d="M233 -4H267L250 48Z" fill="#d33518" stroke="#81240d" stroke-width="2"/><circle cx="250" cy="6" r="5" fill="url(#gold)"/>
+</svg></button>
+<div id="result" role="status"></div>
+<button id="spin">Завърти</button>
+<footer><a href="/fortune" id="cards"></a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fortunes=[
+['КЪСМЕТ','LUCK','Днес късметът ще почука тихо. Намали телевизора.','Luck will knock softly today. Turn down the TV.'],
+['ЗДРАВЕ','HEALTH','Кукерът ти подарява един час без телефон. Вземи го на разходка.','The Kuker gives you a phone-free hour. Take it for a walk.'],
+['ЛЮБОВ','LOVE','Едно „Липсваш ми“ чака да го изпратиш.','An “I miss you” is waiting in your drafts.'],
+['РАДОСТ','JOY','Пусни любимата си песен. Кухнята става дансинг.','Put on your favorite song. The kitchen is now a dance floor.'],
+['ПАРИ','MONEY','Кукерът подушва забравени пари. Провери зимното палто.','The Kuker smells forgotten cash. Check your winter coat.'],
+['СМЯХ','LAUGHTER','Днес имаш право да се смееш на глас. Особено в асансьора.','You have permission to laugh out loud today. Especially in elevators.']
+];
+let en=false,angle=0,winner=-1,busy=false;
+try{en=localStorage.getItem('ivosart-lang')==='en'}catch{}
+const disc=$('disc');
+function render(){
+ document.documentElement.lang=en?'en':'bg';
+ $('language').textContent=en?'БГ':'EN';
+ const title=en?'Wheel of Fortune':'Колело на късмета';
+ document.querySelector('h1').textContent=title;
+ document.title=title+' · A02X Studio';
+ $('cards').textContent=en?'Draw a Kuker card →':'Изтегли кукерска карта →';
+ $('slices').innerHTML=fortunes.map((row,i)=>`<g transform="rotate(${i*60} 250 250)">
+ <path d="M250 250V11" transform="rotate(30 250 250)" stroke="#f1ddbd" stroke-width="1.5"/>
+ <circle cx="250" cy="18" r="7" transform="rotate(30 250 250)" fill="url(#gold)"/>
+ <text x="250" y="75" text-anchor="middle">${row[+en]}</text></g>`).join('');
+ const label=busy?(en?'Spinning…':'Върти се…'):(winner<0?(en?'Spin':'Завърти'):(en?'Spin again':'Завърти пак'));
+ $('spin').textContent=label;
+ $('game').setAttribute('aria-label',label);
+ $('spin').disabled=$('game').disabled=busy;
+ const row=fortunes[winner];
+ $('result').innerHTML=busy?(en?'The Kuker is choosing…':'Кукерът избира…'):row?`<strong>${row[+en]}</strong>${row[2+Number(en)]}`:(en?'Tap the Kuker to reveal your fortune.':'Докосни кукера и виж какъв късмет ти се пада.');
+}
+async function spin(){
+ if(busy)return;
+ busy=true;render();
+ const index=Math.floor(Math.random()*6);
+ const end=angle+1440+(360-index*60-angle%360+360)%360;
+ const rotate=a=>'rotate('+a+'deg)';
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && disc.animate){
+ const motion=disc.animate([{transform:rotate(angle)},{transform:rotate(end)}],{duration:3400,easing:'cubic-bezier(.16,.62,.18,1)'});
+ await motion.finished.catch(()=>{});
+ }
+ angle=end%360;disc.style.transform=rotate(angle);
+ winner=index;busy=false;render();
+}
+$('game').onclick=$('spin').onclick=spin;
+$('language').onclick=()=>{en=!en;render()};
+render();
+</script>
+</html>
