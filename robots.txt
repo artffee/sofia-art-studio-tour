@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Sitemap: https://a02xstudio.com/sitemap.xml

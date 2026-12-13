@@ -189,7 +189,7 @@ const I18N = {
     'faq.q7': 'Will I really leave with a painting?', 'faq.a7': 'Yes. You paint your own small abstract piece and carry it home. On Captain Nemo Night you also keep a signed original small print.',
     'egg.1': 'Steady hand.', 'egg.2': 'Bold choice of colour.', 'egg.3': 'Okay, Pollock. Save some paint for the studio.',
     'skip': 'Skip to content',
-    'nav.tour': 'The Tour', 'nav.route': 'Route', 'nav.tickets': 'Tickets', 'nav.artist': 'The Artist', 'nav.contact': 'Contact',
+    'studio.link':'Studio collection', 'nav.tour': 'The Tour', 'nav.route': 'Route', 'nav.tickets': 'Tickets', 'nav.artist': 'The Artist', 'nav.contact': 'Contact',
     'nav.escape': 'Escape Room', 'nav.new': 'New', 'nav.more': 'Explore', 'nav.playk': 'Play & explore', 'nav.fortune': 'Kuker fortune', 'nav.quiz': 'Quiz', 'nav.paint': 'Paint studio', 'nav.facts': 'Fun facts', 'nav.glimpses': 'Glimpses', 'nav.map': 'Route map', 'nav.trivia': 'History trivia',
     'triv.kicker': 'Brass brain teaser', 'triv.title': 'History Trivia', 'triv.sub': 'Ten questions on Sofia and art history. Every answer checked, every source linked.',
     'esc.teaser': 'Can you escape the gallery?', 'esc.teaserBtn': 'Try the escape room',
@@ -239,7 +239,7 @@ const I18N = {
     'bar.from': 'From', 'bar.meta': '2.5 h · up to 8', 'bar.book': 'Book',
     'mail.subject': 'Sofia Studio Tour booking', 'mail.body': 'Hello Ivaylo,\n\nI would like to book: {tier}\nPreferred date(s):\nNumber of guests:\nLanguage (English / Bulgarian):\n\nThank you!',
     'mail.private': 'Private date / group booking',
-    'meta.title': 'Sofia Open Art Studio Tour · IVOSART Studio Walk · Art Gallery Captain Nemo'
+    'meta.title': 'A02X Studio | Sofia Art Tours, Kukeri & Original Art'
   },
   bg: {
     'candle.toggle': 'Режим на свещи', 'candle.try': 'Вижте я на свещи', 'candle.exit': 'Духнете свещта',
@@ -412,7 +412,7 @@ const I18N = {
     'faq.q7': 'Наистина ли ще си тръгна с картина?', 'faq.a7': 'Да. Рисувате своя малка абстрактна творба и я отнасяте у дома. На Captain Nemo Night получавате и подписан оригинален малък отпечатък.',
     'egg.1': 'Твърда ръка.', 'egg.2': 'Смел избор на цвят.', 'egg.3': 'Добре, Полък. Оставете малко боя и за ателието.',
     'skip': 'Към съдържанието',
-    'nav.tour': 'Турът', 'nav.route': 'Маршрут', 'nav.tickets': 'Билети', 'nav.artist': 'Художникът', 'nav.contact': 'Контакт',
+    'studio.link':'Колекции', 'nav.tour': 'Турът', 'nav.route': 'Маршрут', 'nav.tickets': 'Билети', 'nav.artist': 'Художникът', 'nav.contact': 'Контакт',
     'nav.escape': 'Ескейп стая', 'nav.new': 'Ново', 'nav.more': 'Още', 'nav.playk': 'Играй и разгледай', 'nav.fortune': 'Кукерски късмет', 'nav.quiz': 'Тест', 'nav.paint': 'Мини ателие', 'nav.facts': 'Любопитни факти', 'nav.glimpses': 'Мигове', 'nav.map': 'Карта на маршрута', 'nav.trivia': 'Викторина',
     'triv.kicker': 'Месингова главоблъсканица', 'triv.title': 'Исторически въпроси', 'triv.sub': 'Десет въпроса за София и историята на изкуството. Всеки отговор е проверен, всеки източник е посочен.',
     'esc.teaser': 'Ще избягате ли от галерията?', 'esc.teaserBtn': 'Към ескейп стаята',
@@ -462,7 +462,7 @@ const I18N = {
     'bar.from': 'От', 'bar.meta': '2,5 ч · до 8 гости', 'bar.book': 'Резервирай',
     'mail.subject': 'Резервация – Арт тур в София', 'mail.body': 'Здравей, Ивайло,\n\nБих искал(а) да резервирам: {tier}\nЖелана дата:\nБрой гости:\nЕзик (английски / български):\n\nБлагодаря!',
     'mail.private': 'Частна дата / групова резервация',
-    'meta.title': 'Арт тур из ателиетата на София · IVOSART Studio Walk · Art Gallery Captain Nemo'
+    'meta.title': 'A02X Studio | Арт тур в София, кукери и изкуство'
   }
 };
 
