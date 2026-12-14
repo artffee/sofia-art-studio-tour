@@ -284,7 +284,7 @@
      ------------------------------------------------------------------------ */
   const form = $('#builder');
   if (form) {
-    const TIERS = { walk: { name: 'Studio Walk', price: '€40', max: 8 }, night: { name: 'Captain Nemo Night', price: '€75', max: 6 } };
+    const TIERS = { walk: { name: 'Studio Walk', price: 40, max: 8 }, night: { name: 'Captain Nemo Night', price: 75, max: 6 } };
     const dateIn = $('#bkDate'), guestsOut = $('#bkGuests'), nameIn = $('#bkName'), noteIn = $('#bkNote');
     const preview = $('#bkPreview'), err = $('#bkErr'), waBtn = $('#bkWa'), mailBtn = $('#bkMail');
     let guests = 2;
@@ -297,13 +297,15 @@
       const [y, m, d] = v.split('-').map(Number);
       return new Date(y, m - 1, d).toLocaleDateString(IVO.lang() === 'bg' ? 'bg-BG' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     };
+    const total = () => `${t('ax.total')} · ${guests} × €${tier().price} = €${guests * tier().price}`;
     const build = () => {
       const tr = tier(), tl = form.tlang.value === 'bg' ? t('bk.bg') : t('bk.en');
       const lines = [
         t('bk.msg.hello'), '', t('bk.msg.intro'),
-        `• ${t('bk.msg.evening')}: ${tr.name} (${tr.price}, ${t('bk.msg.price')})`,
+        `• ${t('bk.msg.evening')}: ${tr.name} (€${tr.price} ${t('bk.msg.price')})`,
         `• ${t('bk.msg.date')}: ${fmtDate(dateIn.value)}`,
         `• ${t('bk.msg.guests')}: ${guests}`,
+        total(),
         `• ${t('bk.msg.lang')}: ${tl}`,
         `• ${t('bk.msg.name')}: ${nameIn.value.trim() || '…'}`
       ];
@@ -331,7 +333,7 @@
       waBtn.hidden = !waOn; mailBtn.hidden = !mailOn;
       mailBtn.classList.toggle('btn--primary', !waOn); mailBtn.classList.toggle('btn--ghost', waOn);
     };
-    const refresh = () => { setGuests(guests); preview.textContent = build().text; channelState(); };
+    const refresh = () => { setGuests(guests); document.getElementById("bkTotal").textContent = total(); preview.textContent = build().text; channelState(); };
     const validate = () => {
       err.textContent = '';
       if (!dateIn.value || dateIn.value < dateIn.min) { err.textContent = t('bk.errDate'); dateIn.focus(); return false; }

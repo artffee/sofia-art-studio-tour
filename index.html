@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+SC:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261123d">
+  <link rel="stylesheet" href="styles.css?v=20261214a">
   <script>document.documentElement.classList.replace('no-js','js');</script>
 
   <script type="application/ld+json">
@@ -101,28 +101,10 @@
         <span class="brand__text">A02X <i>·</i> STUDIO</span>
       </a>
 
-      <nav class="nav__links" aria-label="Main">
-        <a href="#tour" class="nav__tour" data-i18n="nav.tour">The Tour</a>
-        <a href="#route" data-i18n="nav.route">Route</a>
-        <a href="#escape" class="nav__esc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg><span data-i18n="nav.escape">Escape Room</span><b class="tag-new" data-i18n="nav.new">New</b></a>
-        <div class="nav__more">
-          <button type="button" class="nav__morebtn" aria-expanded="false" aria-controls="moreMenu"><span data-i18n="nav.more">Explore</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
-          <div class="nav__drop" id="moreMenu" hidden>
-            <a href="#trivia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trivia"/></svg><span data-i18n="nav.trivia">History trivia</span></a>
-            <a href="/fortune"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quiz"/></svg><span data-i18n="nav.fortune">Kuker fortune</span></a>
-            <a href="/wheel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quiz"/></svg><span class="wheel-en">Wheel of Fortune</span><span class="wheel-bg">Колело на късмета</span></a>
-          <a href="/hologram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quiz"/></svg><span class="wheel-en">Guardian · Contact</span><span class="wheel-bg">Пазителят · Контакт</span></a>
-            <a href="#quiz"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quiz"/></svg><span data-i18n="nav.quiz">Quiz</span></a>
-            <a href="#studio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-paint"/></svg><span data-i18n="nav.paint">Paint studio</span></a>
-            <a href="#facts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg><span data-i18n="nav.facts">Fun facts</span></a>
-            <a href="#glimpses"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-photo"/></svg><span data-i18n="nav.glimpses">Glimpses</span></a>
-            <a href="#routeMap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg><span data-i18n="nav.map">Route map</span></a>
-          </div>
-        </div>
-        <a href="#tickets" data-i18n="nav.tickets">Tickets</a>
-        <a href="#artist" data-i18n="nav.artist">The Artist</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
-      </nav>
+      <nav class="nav__links" aria-label="Main"><a href="#route"><span data-i18n="ax.visit">Experience</span></a>
+<a href="#collection"><span data-i18n="ax.art">Collection</span></a>
+<a href="#play"><span data-i18n="ax.play">Play</span></a>
+<a href="#artist"><span data-i18n="ax.artist">Artist</span></a></nav>
 
       <div class="nav__actions">
         <button type="button" class="candle-toggle js-candle" aria-pressed="false" data-i18n-aria="candle.toggle" aria-label="Candle mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.6 1.4-4 2.6-5.4.2 1.6.9 2.6 2 3.1C11 8 11.2 5.6 12 3z"/><path d="M9 21h6"/></svg></button>
@@ -141,27 +123,10 @@
     <!-- Mobile menu -->
     <div class="menu" id="menu" hidden>
       <nav aria-label="Mobile">
-        <div class="menu__main">
-          <a href="#tour"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tour"/></svg><span data-i18n="nav.tour">The Tour</span></a>
-          <a href="#route"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-route"/></svg><span data-i18n="nav.route">Route</span></a>
-          <a href="#tickets"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ticket"/></svg><span data-i18n="nav.tickets">Tickets</span></a>
-          <a href="#artist"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-artist"/></svg><span data-i18n="nav.artist">The Artist</span></a>
-          <a href="#contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="nav.contact">Contact</span></a>
-        </div>
-        <p class="menu__label" data-i18n="nav.playk">Play &amp; explore</p>
-        <div class="menu__play">
-          <a href="#escape" class="menu__esc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg><span data-i18n="nav.escape">Escape Room</span><b class="tag-new" data-i18n="nav.new">New</b></a>
-          <a href="#trivia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trivia"/></svg><span data-i18n="nav.trivia">History trivia</span></a>
-          <a href="/fortune"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quiz"/></svg><span data-i18n="nav.fortune">Kuker fortune</span></a>
-          <a href="/wheel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quiz"/></svg><span class="wheel-en">Wheel of Fortune</span><span class="wheel-bg">Колело на късмета</span></a>
-          <a href="/hologram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quiz"/></svg><span class="wheel-en">Guardian · Contact</span><span class="wheel-bg">Пазителят · Контакт</span></a>
-          <a href="#quiz"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quiz"/></svg><span data-i18n="nav.quiz">Quiz</span></a>
-          <a href="#studio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-paint"/></svg><span data-i18n="nav.paint">Paint studio</span></a>
-          <a href="#facts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg><span data-i18n="nav.facts">Fun facts</span></a>
-          <a href="#glimpses"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-photo"/></svg><span data-i18n="nav.glimpses">Glimpses</span></a>
-          <a href="#routeMap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg><span data-i18n="nav.map">Route map</span></a>
-        </div>
-      </nav>
+        <div class="menu__main"><a href="#route"><span data-i18n="ax.visit">Experience</span></a>
+<a href="#collection"><span data-i18n="ax.art">Collection</span></a>
+<a href="#play"><span data-i18n="ax.play">Play</span></a>
+<a href="#artist"><span data-i18n="ax.artist">Artist</span></a></div></nav>
       <a class="btn btn--primary js-book" href="#contact" data-i18n="cta.book">Book the tour</a>
       <div class="menu__lang" role="group" aria-label="Language / Език">
         <button type="button" class="lang__btn" data-lang="en" aria-pressed="true">English</button>
@@ -174,6 +139,7 @@
     <!-- ================= HERO ================= -->
     <section class="hero" id="tour" aria-labelledby="hero-title">
       <!-- Procedural abstract-expressionist painting (generated in script.js; not a photo) -->
+      <img class="guardian" src="/guardian.webp" width="1024" height="1536" fetchpriority="high" alt="">
       <canvas class="hero__art" id="heroArt" aria-hidden="true"></canvas>
       <!-- Interactive paint layer: visitors tap / drag to throw paint (script.js → attachPainter) -->
       <canvas class="paint-layer" id="heroPaint" aria-hidden="true"></canvas>
@@ -183,19 +149,19 @@
       <div class="hero__content">
         <p class="kicker reveal" data-i18n="hero.kicker">Sofia, Bulgaria · Small groups · English &amp; Bulgarian</p>
         <h1 class="hero__title reveal" id="hero-title" data-i18n-html="hero.title">Inside Sofia's <span>Hidden</span> Art Studios</h1>
-        <p class="hero__sub reveal" data-i18n="hero.sub">Skip the museums. Walk with a working painter through his gallery, his studio and the art bazaar on Shishman Street, then paint your own piece to take home.</p>
+        <p class="hero__sub reveal" data-i18n="hero.sub">Join painter Ivaylo in Sofia. Step inside Captain Nemo Gallery, visit the art bazaar and paint a piece to take home.</p>
         <div class="hero__cta reveal">
           <a class="btn btn--primary js-book" href="#contact" data-i18n="cta.book">Book the tour</a>
-          <a class="btn btn--ghost" href="/studio" data-i18n="studio.link">Studio collection</a>
+          <a class="btn btn--ghost js-jump" href="#collection" data-i18n="studio.link">Studio collection</a>
         </div>
         <ul class="hero__facts reveal" aria-label="At a glance">
           <li><b data-i18n="facts.hn">2.5</b><span data-i18n="facts.hours">hours</span></li>
           <li><b>3</b><span data-i18n="facts.doors">doors</span></li>
           <li><b>≤8</b><span data-i18n="facts.guests">guests</span></li>
-          <li><b data-i18n="facts.price">From €40</b><span data-i18n="facts.tickets">tickets</span></li>
+          <li><b data-i18n="facts.price">From €40</b><span data-i18n="facts.tickets">per person</span></li>
         </ul>
       </div>
-      <p class="hero__hint" id="heroHint" aria-hidden="true"><span class="hero__hint-dot"></span><span data-i18n="hero.hintTouch">Tap the dark. Throw some paint.</span></p>
+      <p class="hero__hint" id="heroHint" aria-hidden="true"><span class="hero__hint-dot"></span><span data-i18n="hero.hintTouch">Swipe to paint</span></p>
       <a class="hero__scroll" href="#route" aria-label="Scroll to the route"><span></span></a>
     </section>
 
@@ -434,7 +400,7 @@
           <article class="ticket reveal" id="ticket-walk" aria-labelledby="t1">
             <p class="ticket__tag" aria-hidden="true">&nbsp;</p>
                         <h3 id="t1">Studio Walk</h3>
-            <p class="ticket__price"><span>€</span>40</p>
+            <p class="ticket__price"><span>€</span>40 <span data-i18n="ax.unit">per person</span></p>
             <ul class="ticket__list">
               <li data-i18n="t1.l1">All three stops with the artist</li>
               <li data-i18n="t1.l2">Art materials included</li>
@@ -449,7 +415,7 @@
             <div class="ticket__candle" aria-hidden="true"></div>
             <p class="ticket__tag ticket__tag--accent" data-i18n="t2.tag">After Dark</p>
             <h3 id="t2">Captain Nemo Night</h3>
-            <p class="ticket__price"><span>€</span>75</p>
+            <p class="ticket__price"><span>€</span>75 <span data-i18n="ax.unit">per person</span></p>
             <ul class="ticket__list">
               <li data-i18n="t2.l1">The full tour by candlelight</li>
               <li data-i18n="t2.l2">Gothic Futurist atmosphere in the studio</li>
@@ -466,6 +432,7 @@
     </section>
 
     <!-- ================= ARTIST ================= -->
+    <section class="section wrap edition" id="collection"><p class="kicker">A02X STUDIO</p><h2><span data-i18n="ax.line">Bulgarian folklore. Contemporary rebellion.</span></h2><div class="works"><a href="/fortune"><img loading="lazy" src="/kuker-friends.webp" alt=""><span data-i18n="ax.work0">Draw a Kuker fortune</span> ↗</a><a href="https://mysterytarotcard.com/pages/deck/kukeri-cosmic-guardians"><img loading="lazy" src="/kuker-aces.webp" alt=""><span data-i18n="ax.work1">Explore the tarot deck</span> ↗</a><a href="mailto:usivaylo@gmail.com?subject=A02X%20custom%20piece"><img loading="lazy" src="/assets/photos/silver-rings.webp" alt=""><span data-i18n="ax.work2">Ask about a custom piece</span> ↗</a></div><a class="btn btn--ghost" href="/studio"><span data-i18n="ax.all">Full collection</span></a></section>
     <section class="section artist" id="artist" aria-labelledby="artist-title">
       <div class="wrap artist__grid">
         <!-- PHOTO SLOT: portrait of Ivaylo (in the studio, ideally with a painting).
@@ -566,8 +533,8 @@
           <p class="kicker builder__kicker" data-i18n="bk.kicker">Booking request</p>
           <fieldset class="builder__tiers">
             <legend data-i18n="bk.evening">1 · Choose your evening</legend>
-            <label class="pick"><input type="radio" name="tier" value="walk" checked><span><b>Studio Walk</b><small data-i18n="bk.walkMeta">€40 as listed · up to 8 guests · 2.5 hours</small></span></label>
-            <label class="pick pick--night"><input type="radio" name="tier" value="night"><span><b>Captain Nemo Night</b><small data-i18n="bk.nightMeta">€75 as listed · up to 6 guests · 3 hours</small></span></label>
+            <label class="pick"><input type="radio" name="tier" value="walk" checked><span><b>Studio Walk</b><small data-i18n="bk.walkMeta">€40 per person · up to 8 guests · 2.5 hours</small></span></label>
+            <label class="pick pick--night"><input type="radio" name="tier" value="night"><span><b>Captain Nemo Night</b><small data-i18n="bk.nightMeta">€75 per person · up to 6 guests · 3 hours</small></span></label>
           </fieldset>
           <div class="builder__row">
             <label class="field"><span data-i18n="bk.date">2 · Preferred date</span><input type="date" id="bkDate" name="date" required></label>
@@ -589,7 +556,7 @@
           <label class="field"><span data-i18n="bk.name">5 · Your name</span><input type="text" id="bkName" name="name" autocomplete="name" maxlength="80" required></label>
           <label class="field"><span data-i18n="bk.note">Note (optional)</span><textarea id="bkNote" name="note" rows="3" maxlength="500" data-i18n-ph="bk.notePh" placeholder="Birthday, couple, team event…"></textarea></label>
           <div class="builder__preview">
-            <p class="kicker" data-i18n="bk.preview">Your message, ready to send</p>
+            <output id="bkTotal" aria-live="polite"></output><p class="kicker" data-i18n="bk.preview">Your message, ready to send</p>
             <pre id="bkPreview"></pre>
           </div>
           <p class="builder__err" id="bkErr" role="alert"></p>
@@ -598,7 +565,7 @@
             <a class="btn btn--ghost" id="bkMail" href="#contact"><span data-i18n="bk.mail">Send via email</span></a>
             <button type="button" class="quiz__again" id="bkCopy" data-i18n="bk.copy">Copy message</button>
           </div>
-          <p class="builder__fine" data-i18n="bk.fine">This only prepares a message for you to send. No payment is taken here.</p>
+          <p class="builder__fine" data-i18n="bk.fine">Send your request via WhatsApp or email. Your date is booked once Ivaylo confirms. No payment is taken here.</p>
         </form>
 
         <div class="contact__cta">
@@ -647,10 +614,13 @@
     <section class="section play-intro" aria-labelledby="play-title">
       <div class="wrap">
         <header class="section__head reveal">
-          <p class="kicker" data-i18n="play.kicker">After you book</p>
-          <h2 id="play-title" data-i18n="play.title">Play</h2>
-          <p class="section__sub" data-i18n="play.sub">Games for the curious: an escape room, history trivia, a ticket quiz and fun facts.</p>
-        </header>
+          <h2 id="play-title"><span data-i18n="ax.play">Play</span></h2><div class="games"><a href="/fortune"><span data-i18n="ax.draw">Kuker fortunes</span></a>
+<a href="/wheel"><span data-i18n="ax.wheel">Wheel of Fortune</span></a>
+<a href="/hologram"><span data-i18n="ax.guard">Meet the Guardian</span></a>
+<a href="#escape"><span data-i18n="ax.escape">Escape the Gallery</span></a>
+<a href="#trivia"><span data-i18n="ax.history">History trivia</span></a>
+<a href="#quiz"><span data-i18n="ax.quiz">Tour quiz</span></a>
+<a href="#studio"><span data-i18n="ax.paint">Paint studio</span></a></div></header>
       </div>
     </section>
 
@@ -939,8 +909,8 @@
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261213" defer></script>
-  <script src="interactive.js?v=20261123d" defer></script>
+  <script src="script.js?v=20261214a" defer></script>
+  <script src="interactive.js?v=20261214a" defer></script>
   <script src="escape.js?v=20261123d" defer></script>
   <script src="trivia.js?v=20261123d" defer></script>
 </body>
