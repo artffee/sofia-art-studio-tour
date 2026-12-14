@@ -1,0 +1,17 @@
+.tarot-preview {
+  display:block;position:relative;aspect-ratio:1;margin-bottom:12px;
+  background:radial-gradient(ellipse at 50% 42%,#48504a,#12232b 68%,#0a161c);
+  overflow:hidden;isolation:isolate;
+}
+.tarot-preview img,.works .tarot-preview img {
+  position:absolute;top:17%;width:35%;height:auto;aspect-ratio:613/1050;
+  object-fit:contain;margin:0;box-shadow:0 6px 16px #0009;
+}
+.tarot-preview img:first-child {left:6%;transform:rotate(-8deg)}
+.tarot-preview img:nth-child(2) {right:6%;transform:rotate(8deg)}
+.tarot-preview img:last-child {width:44%;left:28%;top:12%}
+@media(max-width:800px){
+ .works .tarot-preview{aspect-ratio:5/4}
+ .works .tarot-preview img{width:30%;top:16%}
+ .works .tarot-preview img:last-child{width:38%;left:31%;top:9%}
+}
