@@ -244,13 +244,9 @@
             </div>
           </li>
           <li class="stop reveal">
-            <!-- PHOTO SLOT: A02x Studio (paint, canvases, unfinished pieces).
-                 Replace the <canvas class="frame__art"> below with (same pattern as stops I and III):
-                 <picture><source type="image/webp" srcset="assets/photos/a02x-studio.webp"><img class="frame__img" src="assets/photos/a02x-studio.jpg" alt="The A02x Studio" width="1200" height="900" loading="lazy" decoding="async"></picture>
-                 delete the "Photo coming soon" <span>, and add the class door-frame--photo to the <button>. The door animation keeps working on top of the photo. -->
             <button class="frame door-frame" type="button" aria-expanded="false" data-i18n-aria="door.aria" aria-label="Open the door">
               <canvas class="frame__art" data-seed="212" data-pal="studio" aria-hidden="true"></canvas>
-              <span class="frame__label" data-i18n="photo.soon">Photo coming soon</span>
+              <span class="frame__label" data-i18n="studio.paint">Inside the studio</span>
               <!-- Door art: AI-generated decorative steampunk doors (assets/doors/door-ii.*), not a photo of the venue. -->
               <span class="door door--art door--ii" aria-hidden="true">
                 <span class="door__leaf door__leaf--l"><span class="door__num">II</span></span>
@@ -528,7 +524,7 @@
 
 
         <!-- Booking request builder (interactive.js → builder). Builds an email (or, once CONFIG.whatsapp is set, WhatsApp) message from
-             the CONFIG values. No payment, no total price: only the listed ticket price as written. -->
+             the CONFIG values. Shows a per-guest price and a group total. No payment is taken. -->
         <form class="builder" id="builder" novalidate>
           <p class="kicker builder__kicker" data-i18n="bk.kicker">Booking request</p>
           <fieldset class="builder__tiers">
@@ -556,6 +552,7 @@
           <label class="field"><span data-i18n="bk.name">5 · Your name</span><input type="text" id="bkName" name="name" autocomplete="name" maxlength="80" required></label>
           <label class="field"><span data-i18n="bk.note">Note (optional)</span><textarea id="bkNote" name="note" rows="3" maxlength="500" data-i18n-ph="bk.notePh" placeholder="Birthday, couple, team event…"></textarea></label>
           <div class="builder__preview">
+            <p id="bkChoice" class="builder__choice"></p>
             <output id="bkTotal" aria-live="polite"></output><p class="kicker" data-i18n="bk.preview">Your message, ready to send</p>
             <pre id="bkPreview"></pre>
           </div>
@@ -909,8 +906,8 @@
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261214a" defer></script>
-  <script src="interactive.js?v=20261214a" defer></script>
+  <script src="script.js?v=20261220a" defer></script>
+  <script src="interactive.js?v=20261220a" defer></script>
   <script src="escape.js?v=20261123d" defer></script>
   <script src="trivia.js?v=20261123d" defer></script>
 </body>

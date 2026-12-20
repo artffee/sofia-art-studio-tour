@@ -216,7 +216,7 @@ const I18N = {
     'hero.title': 'Inside Sofia\u2019s <span>Hidden</span> Art Studios',
     'hero.sub': 'Join painter Ivaylo in Sofia. Step inside Captain Nemo Gallery, visit the art bazaar and paint a piece to take home.',
     'facts.hn': '2.5', 'facts.hours': 'hours', 'facts.doors': 'doors', 'facts.guests': 'guests', 'facts.from': 'from', 'facts.price': 'From €40', 'facts.tickets': 'per person', 'route.s3p': 'Our partner stop: Pepi Arbov\u2019s Punto Art Bazaar.', 'play.kicker': 'After you book', 'play.title': 'Play', 'play.sub': 'Games for the curious: an escape room, history trivia, a ticket quiz and fun facts.',
-    'photo.soon': 'Photo coming soon', 'photo.portrait': 'Portrait coming soon',
+    'studio.paint': 'Inside the studio', 'photo.portrait': 'Portrait coming soon',
     'route.kicker': 'The Route · 2.5 hours',
     'route.title': 'Three doors most visitors never open',
     'route.s1': 'A dark-luxury, Gothic Futurist gallery. See original works and hear the story behind the brand.',
@@ -457,7 +457,7 @@ const I18N = {
     'hero.title': 'Скритите <span>арт</span> ателиета на София',
     'hero.sub': 'Разходете се с художника Ивайло из София. Влезте в галерия „Капитан Немо“, посетете арт базара и нарисувайте своя картина за спомен.',
     'facts.hn': '2,5', 'facts.hours': 'часа', 'facts.doors': 'врати', 'facts.guests': 'гости', 'facts.from': 'от', 'facts.price': 'От €40', 'facts.tickets': 'на човек', 'route.s3p': 'Нашата партньорска спирка: Punto Art Bazaar на Пепи Арбов.', 'play.kicker': 'След резервацията', 'play.title': 'Игри', 'play.sub': 'Игри за любопитните: ескейп стая, исторически въпроси, тест за билет и любопитни факти.',
-    'photo.soon': 'Снимката предстои', 'photo.portrait': 'Портретът предстои',
+    'studio.paint': 'В ателието', 'photo.portrait': 'Портретът предстои',
     'route.kicker': 'Маршрутът · 2,5 часа',
     'route.title': 'Три врати, които повечето посетители никога не отварят',
     'route.s1': 'Тъмна и луксозна галерия в стил готически футуризъм. Разгледайте оригинални творби и чуйте историята зад марката.',
@@ -510,6 +510,9 @@ const I18N = {
   try { lang = localStorage.getItem('ivosart-lang') || lang; } catch (e) {}
   if (lang !== 'en' && lang !== 'bg') lang = CONFIG.defaultLang === 'bg' ? 'bg' : 'en'; // ignore stale/garbage stored values
   if (!I18N[lang]) lang = 'en';
+  // A visit from the gallery or Quests keeps its language, even on a first visit.
+  const linkLanguage = new URLSearchParams(location.search).get('lang');
+  if (linkLanguage === 'en' || linkLanguage === 'bg') lang = linkLanguage;
   const t = (k) => (I18N[lang][k] ?? I18N.en[k] ?? '');
 
   /* ---------- Links built from CONFIG ---------- */
@@ -575,7 +578,14 @@ const I18N = {
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const hintTxt = $('#heroHint [data-i18n]');
   if (hintTxt && finePointer) hintTxt.dataset.i18n = 'hero.hintMouse';
-  $$('.lang__btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  $$('.lang__btn').forEach(b => b.addEventListener('click', () => {
+    applyLang(b.dataset.lang);
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', lang);
+      history.replaceState(history.state, '', url.href);
+    }
+  }));
   applyLang(lang);
 
   /* ---------- Nav: scrolled state, mobile menu, active link ---------- */

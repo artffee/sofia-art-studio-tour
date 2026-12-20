@@ -126,7 +126,7 @@ const copy={
  who:'Who are the Kukeri?',
  story:'In Bulgaria, masked dancers called Kukeri wear heavy bells. Their steps set the bells ringing to chase away evil and welcome good health and a rich harvest.',
  studio:'At A02X Studio in Sofia, we gave them one more job — bringing you a little luck and a laugh.',
- visit:'Explore the Sofia art studio tour →'
+ visit:'Compare studio tours in Sofia · From €40'
 }
 const original=Object.fromEntries(Object.keys(copy).map(key=>[key,byId(key).textContent]))
 function label(bg,en){return lang==='bg'?bg:en}
@@ -139,6 +139,7 @@ const ticketImage=byId('ticket-image')
 function render(){
  deck=cards[lang]
  document.documentElement.lang=lang
+ byId('visit').href='/?lang='+lang+'&utm_source=fortune&utm_medium=site#tickets'
  const title=label('Кукерски късмет','Kuker Fortune')
  document.querySelector('h1').textContent=title
  document.title=title+' · A02X Studio'

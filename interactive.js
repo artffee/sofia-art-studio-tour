@@ -292,6 +292,15 @@
     const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
     dateIn.min = today();
     const tier = () => TIERS[form.tier.value] || TIERS.walk;
+    const requestedTour = new URLSearchParams(location.search).get('tour');
+    if (requestedTour === 'night' || requestedTour === 'walk') form.tier.value = requestedTour;
+    // Once a guest explicitly selects a tour language, keep it independent of the UI.
+    let pickedLanguage = false;
+    const rememberLanguage = event => {
+      if (event.target.name === 'tlang') pickedLanguage = true;
+    };
+    form.addEventListener('click', rememberLanguage);
+    form.addEventListener('change', rememberLanguage);
     const fmtDate = v => {
       if (!v) return t('bk.dateTbd');
       const [y, m, d] = v.split('-').map(Number);
@@ -333,7 +342,14 @@
       waBtn.hidden = !waOn; mailBtn.hidden = !mailOn;
       mailBtn.classList.toggle('btn--primary', !waOn); mailBtn.classList.toggle('btn--ghost', waOn);
     };
-    const refresh = () => { setGuests(guests); document.getElementById("bkTotal").textContent = total(); preview.textContent = build().text; channelState(); };
+    const refresh = () => {
+      setGuests(guests);
+      const language = form.tlang.value === 'bg' ? t('bk.bg') : t('bk.en');
+      $('#bkChoice').textContent = tier().name + ' · ' + t('bk.msg.lang') + ' · ' + language;
+      $('#bkTotal').textContent = total();
+      preview.textContent = build().text;
+      channelState();
+    };
     const validate = () => {
       err.textContent = '';
       if (!dateIn.value || dateIn.value < dateIn.min) { err.textContent = t('bk.errDate'); dateIn.focus(); return false; }
@@ -368,8 +384,13 @@
       form.tier.value = /Night/.test(b.dataset.tier) ? 'night' : 'walk';
       refresh();
     });
-    document.addEventListener('langchange', refresh);
-    refresh();
+    const syncLanguage = () => {
+      if (!pickedLanguage) form.tlang.value = IVO.lang() === 'bg' ? 'bg' : 'en';
+      clearErr();
+      refresh();
+    };
+    document.addEventListener('langchange', syncLanguage);
+    syncLanguage();
     window.IVO_builder = { build, setGuests, refresh, validate, get guests() { return guests; } };
   }
 
