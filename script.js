@@ -198,6 +198,9 @@ const I18N = {
     "ax.work1": "Explore the tarot deck",
     "ax.work2": "Ask about a custom piece",
     "ax.all": "Full collection",
+    "ax.frenzy": "Kuker Frenzy",
+    "ax.frenzyGoal": "Wake 72 guardians in 72 seconds.",
+    "ax.frenzyStart": "Play now",
     "ax.draw": "Kuker fortunes",
     "ax.wheel": "Wheel of Fortune",
     "ax.guard": "Meet the Guardian",
@@ -439,6 +442,9 @@ const I18N = {
     "ax.work1": "Разгледай картите таро",
     "ax.work2": "Попитай за изработка",
     "ax.all": "Цялата колекция",
+    "ax.frenzy": "Кукерска лудост",
+    "ax.frenzyGoal": "Събуди 72 кукери за 72 секунди.",
+    "ax.frenzyStart": "Играй сега",
     "ax.draw": "Кукерски късмети",
     "ax.wheel": "Колело на късмета",
     "ax.guard": "Пазителят",
@@ -529,6 +535,8 @@ const I18N = {
   const igHandle = () => CONFIG.instagram.replace(/^@/, '').trim();
 
   function wireLinks() {
+    const frenzy = $('.frenzy-feature');
+    if (frenzy) frenzy.href = `/kuker-frenzy?lang=${lang}`;
     $$('.js-book').forEach(a => {
       const href = bookHref(a.dataset.tier);
       a.href = href;

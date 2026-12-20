@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="bg" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140504">
+<meta name="description" content="Събуди 72 кукери с девет точни удара за 72 секунди или подреди трите рубина в класическия пъзел на A02X Studio.">
+<title>Кукерска лудост · 72 пазители · A02X Studio</title>
+<link rel="canonical" href="https://a02xstudio.com/kuker-frenzy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A02X Studio">
+<meta property="og:url" content="https://a02xstudio.com/kuker-frenzy">
+<meta property="og:title" content="Кукерска лудост · Kuker Frenzy">
+<meta property="og:description" content="Събуди 72 кукери за 72 секунди. Ще уцелиш ли деветия удар?">
+<meta property="og:image" content="https://a02xstudio.com/assets/kuker-frenzy/twins.webp">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<link rel="icon" href="/assets/kuker-frenzy/seal.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/kuker-frenzy/gold.webp" as="image">
+<link rel="stylesheet" href="/assets/kuker-frenzy/screen.css">
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10c4.8-4 14.8-5.8 16.3 2.3 1.1 6-5.4 8.9-10.4 6.6M4 4.5V10l5.8.9"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M20 9a8.6 8.6 0 1 1-3.1-4.3L20 7M20 2v5h-5"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M8.8 16.4c0-3.2-3.4-3.6-3.4-8a6.6 6.6 0 0 1 13.2 0c0 4.4-3.4 4.8-3.4 8zM9 19h6m-5 2.5q2 1.1 4 0M12 16.2v-5l-2-2m2 2 2-2"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM15.8 8.5a5.4 5.4 0 0 1 0 7m3-10a9.5 9.5 0 0 1 0 13"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 .2 5.6 5.6m-5.6 0 5.6-5.6"/></symbol>
+<symbol id="i-how" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.4c-1.6 1-1.6 1.4-1.6 2.3m0 3v.12" /></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m12 1.8 4 4-4 4-4-4ZM18.2 8l4 4-4 4-4-4ZM5.8 8l4 4-4 4-4-4ZM12 14.2l4 4-4 4-4-4Z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.2" y="10.8" width="13.6" height="10" rx="1"/><path d="M8 10.8V7a4 4 0 0 1 8 0v3.8M12 15v2"/></symbol>
+<symbol id="i-done" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></symbol>
+<symbol id="i-shine" viewBox="0 0 24 24"><path d="M10 3c.9 7 2 9.2 8 10-6 1-7.1 2.8-8 9-.9-6.2-2.2-8-8-9 5.8-.8 7.1-3 8-10ZM18 1l.85 3.2L22 5l-3.15.8L18 9l-.85-3.2L14 5l3.15-.8Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6m-11-11h6m10 0h6M9 12l3-3 3 3-3 3z"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><path d="M7 3q8 4 5 10 5-2 5-6 7 11-2 14 2-4-3-7 0 3-3 5v2C2 19 2 13 6 9q-.6 2 1 4 3-4 0-10Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3.5 14 8.5-14 8.5Z" stroke-width="1.5" fill="currentColor"/></symbol>
+</defs></svg>
+<div class="land" aria-hidden="true"></div>
+<div class="myth" aria-hidden="true"><div class="skyscape"><i></i><i></i><i></i><i></i></div></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+<main id="game">
+  <header>
+    <a class="brand" href="/#play" aria-label="A02X Studio · Към игрите">
+      <span>A02X</span><em>STUDIO</em>
+    </a>
+    <nav>
+      <button id="lang" aria-label="Български" lang="bg">БГ</button>
+      <b class="divider" aria-hidden="true"></b>
+      <button id="sound"><svg><use href="#i-sound"/></svg></button>
+      <button id="help"><svg><use href="#i-how"/></svg></button>
+    </nav>
+  </header>
+  <div class="game-title">
+    <h1 id="oldTitle"><span>72</span> <b data-word="name">Guardians</b></h1>
+    <h1 id="rushTitle" hidden></h1>
+    <div id="rushLine" hidden><span class="rule"></span><span id="rushLabel"></span><span class="rule"></span></div>
+    <div class="seal-nav">
+      <button id="switchRush"><svg><use href="#i-fire"/></svg><span></span></button>
+      <button id="seals"><svg><use href="#i-map"/></svg><span></span></button>
+    </div>
+  </div>
+  <div class="stage">
+    <div id="wheel" tabindex="0" role="application" aria-describedby="instruction keys">
+      <div class="housing" aria-hidden="true"></div>
+      <canvas id="edge" aria-hidden="true"></canvas>
+      <div id="coin" aria-hidden="true">
+        <div class="disk" id="r0"><canvas></canvas><div class="setting"><span class="ruby"></span></div></div>
+        <div class="disk" id="r1"><canvas></canvas><div class="setting"><span class="ruby"></span></div></div>
+        <div class="disk" id="r2"><canvas></canvas><div class="setting"><span class="ruby"></span></div></div>
+        <div id="hub"><canvas></canvas><span class="heart"></span></div>
+        <div id="sheen"></div>
+        <canvas id="fx"></canvas>
+        <div class="burstline"></div>
+      </div>
+      <svg class="north" viewBox="0 0 124 68" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" x2="0.95" y1="0" y2="0.3"><stop stop-color="#784522"/><stop offset=".29" stop-color="#f2bc6e"/><stop offset=".5" stop-color="#ffedba"/><stop offset=".66" stop-color="#c88a44"/><stop offset="1" stop-color="#80502d"/></linearGradient>
+          <linearGradient id="g2" x1="0" x2="0.5" y1="0" y2="1"><stop stop-color="#fff5c3"/><stop offset=".5" stop-color="#eeb763"/><stop offset="1" stop-color="#824114"/></linearGradient>
+        </defs>
+        <path d="M1 22Q29 23 62 3Q95 23 123 22Q83 29 62 61Q41 29 1 22Z" fill="#34170a" stroke="url(#g)" stroke-width="2"/>
+        <path d="M9 23Q44 21 62 6L53 29ZM115 23Q80 21 62 6l9 23Z" fill="url(#g2)"/>
+        <path d="M41 19l21 46 21-46-21-17Z" fill="#5a2711" stroke="#fdd996" stroke-width="1.2"/>
+        <path d="M44 19L62 60V31Z" fill="#fff1bc"/><path d="M80 19L62 60V31Z" fill="url(#g2)"/>
+        <path d="M44 19L62 31L80 19L62 4Z" fill="url(#g)"/><path d="M52 18L62 9L72 18L62 27Z" fill="#572508" stroke="#ffdf96"/>
+        <path d="M56 18L62 12L68 18L62 24Z" fill="#ffefb0"/>
+      </svg>
+    </div>
+  </div>
+  <section class="console">
+    <div id="rushHUD" hidden>
+      <span class="hotstat"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M10 1h4m-2 1v3m0 3v5l3 2M5 6 3 4m16 2 2-2"/></svg><b id="remain">72</b></span>
+      <span id="chain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="hotstat"><svg viewBox="0 0 24 24"><path d="M2 5q0 7 6 7L5 9Q1 7 5 3l2 5 5-1 5 1 2-5q4 4 0 6l-3 3q6 0 6-7m-17 6 2 8 5 2 5-2 2-8M8 13l1.5 1M16 13l-1.5 1m-4.5 4v-1m4 1v-1"/></svg><b id="count">0</b><span>/72</span></span>
+    </div>
+    <div class="status">
+      <div class="counter"><span data-word="steps">Steps</span> <b id="steps">0</b></div>
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="counter"><span data-word="par">Par</span> <b id="par">19</b></div>
+    </div>
+    <div class="prompt"><p id="instruction" aria-live="polite"></p></div>
+    <div id="hotbuttons" hidden>
+      <button id="leave"><svg><use href="#i-map"/></svg><span></span></button>
+      <button id="hit" class="primary"><svg><use href="#i-play"/></svg><span></span></button>
+      <button id="hold"><svg><use href="#i-how"/></svg><span></span></button>
+    </div>
+    <div class="tools">
+      <button id="undo"><svg><use href="#i-undo"/></svg><span data-word="undo">Undo</span></button>
+      <button id="hint" class="primary"><svg><use href="#i-light"/></svg><span data-word="hint">Hint</span></button>
+      <button id="reset"><svg><use href="#i-reset"/></svg><span data-word="reset">Reset</span></button>
+    </div>
+    <div class="reward" hidden>
+      <button id="retry"><svg><use href="#i-reset"/></svg><span data-word="replay">Replay</span></button>
+      <button id="next" class="primary"><svg><use href="#i-shine"/></svg><span></span></button>
+    </div>
+  </section>
+  <p class="sr" id="keys"></p><span class="sr" id="announce" role="status"></span>
+</main>
+<dialog id="modal" aria-labelledby="modalHeading">
+  <button id="close"><svg><use href="#i-close"/></svg></button>
+  <h2 id="modalHeading"></h2>
+  <div id="content"></div>
+  <button id="ok" class="primary"></button>
+</dialog>
+<script src="/assets/kuker-frenzy/seals.js"></script>
+<script src="/assets/kuker-frenzy/rush.js"></script>
+<script src="/assets/kuker-frenzy/game.js"></script>
+</body></html>

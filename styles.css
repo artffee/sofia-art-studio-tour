@@ -1327,6 +1327,28 @@ body::after{opacity:.025;animation:none}
 .works a,.games a{color:var(--bone);text-decoration:none;font:1.28rem/1.35 var(--serif)}
 .works img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:12px}
 .works a:hover,.games a:hover{text-decoration:underline;text-underline-offset:5px}
+/* Kuker Frenzy uses the game's own landscape. Load it only near the play section. */
+.frenzy-feature{
+  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;min-height:clamp(240px,27vw,350px);
+  margin:32px auto 0;padding:38px 16px;text-decoration:none;text-align:center;
+  color:var(--bone);background:#070b0f
+}
+.frenzy-feature img,.frenzy-feature::before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.frenzy-feature img{z-index:-2;object-fit:cover;object-position:50% 22%}
+.frenzy-feature::before{content:"";z-index:-1;background:linear-gradient(90deg,transparent 8%,#04070b99 42% 58%,transparent 92%)}
+.frenzy-feature__title{font:600 clamp(2.35rem,4.35vw,3.8rem)/1.08 var(--serif);text-shadow:0 2px 14px #000;text-wrap:balance}
+.frenzy-feature__goal{font:400 1rem/1.5 var(--sans);text-shadow:0 1px 5px #000;margin:10px 0 23px;text-wrap:balance}
+.frenzy-feature .btn--primary::before{display:block;position:static;z-index:auto;transform:none;width:0;height:0;
+  background:none;border:solid transparent;border-width:6px 0 6px 9px;border-left-color:currentColor}
+.frenzy-feature:hover .btn,.frenzy-feature:focus-visible .btn{background:#fff;color:#0b0c0f}
+@media(max-width:720px){
+  .frenzy-feature{min-height:clamp(285px,63vw,360px);padding:112px 10px 25px;justify-content:flex-end}
+  .frenzy-feature img{height:auto;min-height:62%;object-position:center top}
+  .frenzy-feature::before{background:linear-gradient(180deg,transparent 18%,#070b0f88 39%,#070b0f 70%)}
+  .frenzy-feature__title{font-size:clamp(1.9rem,8.35vw,2.9rem)}
+  .frenzy-feature__goal{margin:8px 0 19px;font-size:.95rem}
+}
 .games{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:24px}
 .games a{padding:12px 0;border-bottom:1px solid var(--line)}
 .ticket__price span[data-i18n]{font:1.05rem var(--serif);vertical-align:baseline;letter-spacing:normal;color:var(--bone)}

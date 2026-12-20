@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+SC:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261214a">
+  <link rel="stylesheet" href="styles.css?v=20261220kf">
   <script>document.documentElement.classList.replace('no-js','js');</script>
 
   <script type="application/ld+json">
@@ -611,7 +611,14 @@
     <section class="section play-intro" aria-labelledby="play-title">
       <div class="wrap">
         <header class="section__head reveal">
-          <h2 id="play-title"><span data-i18n="ax.play">Play</span></h2><div class="games"><a href="/fortune"><span data-i18n="ax.draw">Kuker fortunes</span></a>
+          <h2 id="play-title"><span data-i18n="ax.play">Play</span></h2>
+          <a class="frenzy-feature" href="/kuker-frenzy">
+            <img src="/assets/kuker-frenzy/twins.webp" width="1672" height="941" loading="lazy" decoding="async" alt="">
+            <span class="frenzy-feature__title" data-i18n="ax.frenzy">Kuker Frenzy</span>
+            <span class="frenzy-feature__goal" data-i18n="ax.frenzyGoal">Wake 72 guardians in 72 seconds.</span>
+            <span class="btn btn--primary btn--sm" data-i18n="ax.frenzyStart">Play now</span>
+          </a>
+          <div class="games"><a href="/fortune"><span data-i18n="ax.draw">Kuker fortunes</span></a>
 <a href="/wheel"><span data-i18n="ax.wheel">Wheel of Fortune</span></a>
 <a href="/hologram"><span data-i18n="ax.guard">Meet the Guardian</span></a>
 <a href="#escape"><span data-i18n="ax.escape">Escape the Gallery</span></a>
@@ -906,7 +913,7 @@
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261220a" defer></script>
+  <script src="script.js?v=20261220kf" defer></script>
   <script src="interactive.js?v=20261220a" defer></script>
   <script src="escape.js?v=20261123d" defer></script>
   <script src="trivia.js?v=20261123d" defer></script>
