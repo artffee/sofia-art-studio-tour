@@ -200,6 +200,7 @@ const I18N = {
     "ax.all": "Full collection",
     "ax.lostName": "The Lost Kuker",
     "ax.afterimage": "Afterimage · 3D tour",
+    "ax.passage": "The Passage · 3D exhibition",
     "ax.lostSeries": "12 Parallel Realities",
     "ax.lostIntro": "A Kuker has lost his way home. Follow the red thread through twelve prints and ring the bells to uncover the last line of his story.",
     "ax.lostStart": "Enter the gallery",
@@ -450,6 +451,7 @@ const I18N = {
     "ax.all": "Цялата колекция",
     "ax.lostName": "Изгубеният кукер",
     "ax.afterimage": "Afterimage · 3D обиколка",
+    "ax.passage": "Пасажът · 3D изложба",
     "ax.lostSeries": "12 паралелни реалности",
     "ax.lostIntro": "Един кукер е изгубил пътя към дома. Проследи червения конец през дванайсет картини и звънни с хлопките, за да откриеш последното изречение от историята му.",
     "ax.lostStart": "Влез в галерията",
@@ -548,6 +550,7 @@ const I18N = {
 
   function wireLinks() {
     $$('[data-afterimage]').forEach(a => { a.href = '/afterimage?lang=' + lang; });
+    $$('[data-passage]').forEach(a => { a.href = '/passage?lang=' + lang; });
     $$('[data-kuker]').forEach(a => { a.href = `/lost-kuker?lang=${lang}`; });
     const frenzy = $('.frenzy-feature');
     if (frenzy) frenzy.href = `/kuker-frenzy?lang=${lang}`;
