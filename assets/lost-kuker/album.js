@@ -4,7 +4,7 @@
   const switcher = document.getElementById('studioLang');
   function choose(lang) {
     root.lang = lang === 'bg' ? 'bg' : 'en';
-    document.querySelectorAll('.prints a').forEach(a => {
+    document.querySelectorAll('.prints a, [data-afterimage]').forEach(a => {
       const url = new URL(a.href);
       url.searchParams.set('lang', root.lang);
       a.href = url.href;

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c10">
+<title>Afterimage · The Lost Kuker in 3D · A02X Studio</title>
+<meta name="description" content="Follow the red thread through 12 prints from The Lost Kuker. Turn the spheres, fly through a tunnel of 2,016 tiles and open a story from A02X Studio.">
+<link rel="canonical" href="https://a02xstudio.com/afterimage">
+<link rel="alternate" hreflang="bg" href="https://a02xstudio.com/afterimage?lang=bg">
+<link rel="alternate" hreflang="en" href="https://a02xstudio.com/afterimage">
+<meta property="og:url" content="https://a02xstudio.com/afterimage">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Afterimage · The Lost Kuker · A02X Studio">
+<meta property="og:description" content="One Kuker. Twelve worlds. Follow the red thread through a 3D gallery of Bulgarian folklore.">
+<meta property="og:image" content="https://a02xstudio.com/assets/afterimage/orbit.jpg">
+<meta property="og:image:alt" content="A sphere of miniature Kuker prints suspended on red threads">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/lost-kuker/mask.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/lost-kuker/fonts/CormorantGaramond_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/afterimage/gallery.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+ <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m-5 0 5-5"/></symbol>
+ <symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 010 8m2.8-11a10 10 0 010 14"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 1 7M4 4v6h6"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></symbol>
+ <symbol id="orbit" viewBox="0 0 28 28"><g transform="rotate(-25 14 14)"><circle cx="14" cy="14" r="10.6"/><ellipse cx="14" cy="14" rx="5.1" ry="10.6"/><path d="M3.5 14h21M5 8.8q9 3.2 18 0M5 19.2q9-3.2 18 0"/></g></symbol>
+ <symbol id="tunnel" viewBox="0 0 28 28"><g transform="rotate(-30 14 14)"><ellipse cx="8" cy="14" rx="4.3" ry="10.6"/><ellipse cx="14" cy="14" rx="3.3" ry="7.7"/><ellipse cx="19.4" cy="14" rx="2.4" ry="5.3"/><ellipse cx="24" cy="14" rx="1.7" ry="3.1"/></g></symbol>
+ <symbol id="wall" viewBox="0 0 28 28"><path d="M3.5 6 24.5 3.5v21L3.5 22zM10.5 5.2v17.6M17.5 4.4v19.2M3.5 11.4l21-.9M3.5 16.6l21 .9"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+
+ <symbol id="stop" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 5h14v14H5z"/></symbol>
+</svg>
+<main id="stage">
+ <canvas id="art" tabindex="0" aria-label="Drag to rotate, pinch to zoom and tap a tile. Press Enter to open the collection."></canvas>
+ <div id="loading" role="status">Assembling the prints…</div>
+ <header>
+  <div class="identity">
+   <a id="home" href="/#collection">A02X Studio</a>
+   <h1>Afterimage</h1>
+   <p id="artist">The Lost Kuker</p>
+  </div>
+  <nav id="options" aria-label="Gallery options">
+   <button id="collection" aria-label="Collection" aria-haspopup="dialog"><svg><use href="#grid"/></svg><span data-i="collection">Collection</span></button>
+   <button id="language" lang="bg" aria-label="Български">БГ</button>
+   <button id="sound" aria-label="Turn sound on" aria-pressed="false"><svg><use href="#silent"/></svg></button>
+   <button id="full" aria-label="Enter fullscreen"><svg><use href="#expand"/></svg></button>
+  </nav>
+ </header>
+ <footer>
+  <div class="prompts">
+   <div id="hint" class="hint"><span data-i="drag">Drag to rotate</span><i></i><span data-i="tap">Tap a tile</span></div>
+   <button id="tour" aria-pressed="false"><svg><use href="#play"/></svg><span id="tourText">Play tour</span><span id="duration">0:22</span></button>
+  </div>
+  <div class="controls">
+   <div class="left">
+    <button id="motion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button>
+    <div class="totals"><span id="workCount">12 prints</span><span id="tileCount">2,016 tiles</span></div>
+   </div>
+   <div id="views" role="group" aria-label="Views">
+    <button aria-pressed="true" data-mode="0"><svg><use href="#orbit"/></svg><span data-i="orbit">Orbit</span></button>
+    <button aria-pressed="false" data-mode="1"><svg><use href="#tunnel"/></svg><span data-i="tunnel">Tunnel</span></button>
+    <button aria-pressed="false" data-mode="2"><svg><use href="#wall"/></svg><span data-i="wall">Wall</span></button>
+   </div>
+   <div class="right">
+    <button id="less" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+    <button id="more" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+    <button id="resetView" aria-label="Reset view"><svg><use href="#reset"/></svg></button>
+   </div>
+  </div>
+ </footer>
+ <div id="notice" role="status"></div>
+ <div id="hover" aria-hidden="true"></div>
+</main>
+<dialog id="archive" aria-labelledby="archiveTitle">
+ <div class="closebar"><button id="exitIndex" aria-label="Close collection" autofocus><svg><use href="#close"/></svg></button></div>
+ <div class="indexBody">
+  <h2 id="archiveTitle" data-i="collection">Collection</h2>
+  <p id="note"></p>
+  <div class="upload">
+   <button id="upload"><svg><use href="#plus"/></svg><span data-i="upload">Use my images</span></button>
+   <button id="restore" data-i="restore" hidden>Restore The Lost Kuker</button>
+   <input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden>
+   <p id="privacy" role="status">Choose up to 14 images. They stay in this tab.</p>
+  </div>
+  <div id="catalog"></div>
+ </div>
+</dialog>
+<dialog id="detail" aria-labelledby="workTitle">
+ <div class="closebar">
+  <button id="toIndex"><svg><use href="#grid"/></svg><span data-i="collection">Collection</span></button>
+  <button id="exitDetail" aria-label="Close print" autofocus><svg><use href="#close"/></svg></button>
+ </div>
+ <div class="artBody">
+  <div class="picture"><img id="original" alt=""></div>
+  <div class="info" aria-live="polite">
+   <h2 id="workTitle"></h2><p id="medium"></p>
+   <a id="enter" href="/lost-kuker" data-i="enter">Enter the story</a>
+  </div>
+  <div id="browse"><button id="prev" data-i="prev">Previous</button><span id="number"></span><button id="next" data-i="next">Next</button></div>
+ </div>
+</dialog>
+<audio id="score" preload="none" loop src="/assets/afterimage/bells.mp3"></audio>
+<noscript><a href="/studio#lost-kuker">The Lost Kuker · Изгубеният кукер</a></noscript>
+<script src="/assets/lost-kuker/prints.js"></script>
+<script type="module" src="/assets/afterimage/viewer.js"></script>
+</body></html>
