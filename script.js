@@ -198,6 +198,11 @@ const I18N = {
     "ax.work1": "Explore the tarot deck",
     "ax.work2": "Ask about a custom piece",
     "ax.all": "Full collection",
+    "ax.lostName": "The Lost Kuker",
+    "ax.lostSeries": "12 Parallel Realities",
+    "ax.lostIntro": "A Kuker has lost his way home. Follow the red thread through twelve prints and ring the bells to uncover the last line of his story.",
+    "ax.lostStart": "Enter the gallery",
+    "ax.lostBrowse": "View all 12 prints",
     "ax.frenzy": "Kuker Frenzy",
     "ax.frenzyGoal": "Wake 72 guardians in 72 seconds.",
     "ax.frenzyStart": "Play now",
@@ -442,6 +447,11 @@ const I18N = {
     "ax.work1": "Разгледай картите таро",
     "ax.work2": "Попитай за изработка",
     "ax.all": "Цялата колекция",
+    "ax.lostName": "Изгубеният кукер",
+    "ax.lostSeries": "12 паралелни реалности",
+    "ax.lostIntro": "Един кукер е изгубил пътя към дома. Проследи червения конец през дванайсет картини и звънни с хлопките, за да откриеш последното изречение от историята му.",
+    "ax.lostStart": "Влез в галерията",
+    "ax.lostBrowse": "Виж всичките 12 творби",
     "ax.frenzy": "Кукерска лудост",
     "ax.frenzyGoal": "Събуди 72 кукери за 72 секунди.",
     "ax.frenzyStart": "Играй сега",
@@ -535,6 +545,7 @@ const I18N = {
   const igHandle = () => CONFIG.instagram.replace(/^@/, '').trim();
 
   function wireLinks() {
+    $$('[data-kuker]').forEach(a => { a.href = `/lost-kuker?lang=${lang}`; });
     const frenzy = $('.frenzy-feature');
     if (frenzy) frenzy.href = `/kuker-frenzy?lang=${lang}`;
     $$('.js-book').forEach(a => {

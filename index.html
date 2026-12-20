@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+SC:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261220kf">
+  <link rel="stylesheet" href="styles.css?v=20261220lk">
   <script>document.documentElement.classList.replace('no-js','js');</script>
 
   <script type="application/ld+json">
@@ -428,7 +428,24 @@
     </section>
 
     <!-- ================= ARTIST ================= -->
-    <section class="section wrap edition" id="collection"><p class="kicker">A02X STUDIO</p><h2><span data-i18n="ax.line">Bulgarian folklore. Contemporary rebellion.</span></h2><div class="works"><a href="/fortune"><img loading="lazy" src="/kuker-friends.webp" alt=""><span data-i18n="ax.work0">Draw a Kuker fortune</span> ↗</a><a href="https://mysterytarotcard.com/pages/deck/kukeri-cosmic-guardians"><span class="tarot-preview"><img src="/assets/kg02.webp" width="613" height="1050" loading="lazy" alt="The High Priestess · Висшата жрица"><img src="/assets/kg17.webp" width="613" height="1050" loading="lazy" alt="The Star · Звездата"><img src="/assets/kg01.webp" width="613" height="1050" loading="lazy" alt="The Magician · Магът"></span><span data-i18n="ax.work1">Explore the tarot deck</span> ↗</a><a href="mailto:usivaylo@gmail.com?subject=A02X%20custom%20piece"><img loading="lazy" src="/assets/photos/silver-rings.webp" alt=""><span data-i18n="ax.work2">Ask about a custom piece</span> ↗</a></div><a class="btn btn--ghost" href="/studio"><span data-i18n="ax.all">Full collection</span></a></section>
+    <section class="section wrap edition" id="collection"><p class="kicker">A02X STUDIO</p><h2><span data-i18n="ax.line">Bulgarian folklore. Contemporary rebellion.</span></h2>
+      <article class="lost-feature" aria-labelledby="lost-title">
+        <a class="lost-triptych" href="/studio#lost-kuker" data-i18n-aria="ax.lostBrowse" aria-label="View all 12 prints">
+          <img loading="lazy" decoding="async" width="264" height="396" src="/assets/lost-kuker/plates/01s.webp" alt="">
+          <img loading="lazy" decoding="async" width="264" height="396" src="/assets/lost-kuker/plates/03s.webp" alt="">
+          <img loading="lazy" decoding="async" width="264" height="396" src="/assets/lost-kuker/plates/05s.webp" alt="">
+        </a>
+        <div class="lost-copy">
+          <p class="kicker" data-i18n="ax.lostSeries">12 Parallel Realities</p>
+          <h3 id="lost-title" data-i18n="ax.lostName">The Lost Kuker</h3>
+          <p class="lost-intro" data-i18n="ax.lostIntro">A Kuker has lost his way home. Follow the red thread through twelve prints and ring the bells to uncover the last line of his story.</p>
+          <div class="lost-actions">
+            <a class="btn btn--primary" data-kuker href="/lost-kuker" data-i18n="ax.lostStart">Enter the gallery</a>
+            <a class="lost-browse" href="/studio#lost-kuker" data-i18n="ax.lostBrowse">View all 12 prints</a>
+          </div>
+        </div>
+      </article>
+      <div class="works"><a href="/fortune"><img loading="lazy" src="/kuker-friends.webp" alt=""><span data-i18n="ax.work0">Draw a Kuker fortune</span> ↗</a><a href="https://mysterytarotcard.com/pages/deck/kukeri-cosmic-guardians"><span class="tarot-preview"><img src="/assets/kg02.webp" width="613" height="1050" loading="lazy" alt="The High Priestess · Висшата жрица"><img src="/assets/kg17.webp" width="613" height="1050" loading="lazy" alt="The Star · Звездата"><img src="/assets/kg01.webp" width="613" height="1050" loading="lazy" alt="The Magician · Магът"></span><span data-i18n="ax.work1">Explore the tarot deck</span> ↗</a><a href="mailto:usivaylo@gmail.com?subject=A02X%20custom%20piece"><img loading="lazy" src="/assets/photos/silver-rings.webp" alt=""><span data-i18n="ax.work2">Ask about a custom piece</span> ↗</a></div><a class="btn btn--ghost" href="/studio"><span data-i18n="ax.all">Full collection</span></a></section>
     <section class="section artist" id="artist" aria-labelledby="artist-title">
       <div class="wrap artist__grid">
         <!-- PHOTO SLOT: portrait of Ivaylo (in the studio, ideally with a painting).
@@ -618,7 +635,8 @@
             <span class="frenzy-feature__goal" data-i18n="ax.frenzyGoal">Wake 72 guardians in 72 seconds.</span>
             <span class="btn btn--primary btn--sm" data-i18n="ax.frenzyStart">Play now</span>
           </a>
-          <div class="games"><a href="/fortune"><span data-i18n="ax.draw">Kuker fortunes</span></a>
+          <div class="games"><a data-kuker href="/lost-kuker"><span data-i18n="ax.lostName">The Lost Kuker</span></a>
+<a href="/fortune"><span data-i18n="ax.draw">Kuker fortunes</span></a>
 <a href="/wheel"><span data-i18n="ax.wheel">Wheel of Fortune</span></a>
 <a href="/hologram"><span data-i18n="ax.guard">Meet the Guardian</span></a>
 <a href="#escape"><span data-i18n="ax.escape">Escape the Gallery</span></a>
@@ -913,7 +931,7 @@
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261220kf" defer></script>
+  <script src="script.js?v=20261220lk" defer></script>
   <script src="interactive.js?v=20261220a" defer></script>
   <script src="escape.js?v=20261123d" defer></script>
   <script src="trivia.js?v=20261123d" defer></script>

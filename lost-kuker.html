@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Lost Kuker · 12 Parallel Realities · A02X Studio</title>
+<link rel="canonical" href="https://a02xstudio.com/lost-kuker">
+<meta property="og:url" content="https://a02xstudio.com/lost-kuker">
+<meta property="og:title" content="The Lost Kuker · 12 Parallel Realities">
+<meta property="og:description" content="Follow a red thread across twelve moving prints. Each bell reveals one word of a Bulgarian Kuker’s journey home.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://a02xstudio.com/assets/lost-kuker/plates/01.webp">
+<meta property="og:image:alt" content="A horned Kuker in a boat beneath a towering wave">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="/_vercel/insights/script.js"></script>
+<meta name="description" content="A Bulgarian Kuker, a red thread and twelve parallel realities. Step into the living prints, ring each set of bells and discover the last line.">
+<meta name="theme-color" content="#f7f5ef">
+<link rel="icon" type="image/svg+xml" href="/assets/lost-kuker/mask.svg">
+<link rel="preload" href="/assets/lost-kuker/fonts/CormorantGaramond_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lost-kuker/edition.css">
+<script src="/assets/lost-kuker/prints.js" defer></script><script src="/assets/lost-kuker/worlds.js" defer></script><script src="/assets/lost-kuker/exhibit.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="all" viewBox="0 0 24 24"><g fill="none" stroke-width="1.7" stroke="currentColor"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></g></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M8.8 6V4.8c0-3.8 6.4-3.8 6.4 0V6M4 17.6 6.8 7c.5-2 9.9-2 10.4 0L20 17.6m-16 0c0-2.85 16-2.85 16 0s-16 3-16 0Zm6 2c1 3.2 3 3.2 4 0M3.3 7l-1.6 4m19-4 1.6 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+<symbol id="big" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="thread" viewBox="0 0 24 24"><path d="M1 17C17 17 17 4 12 4 6 4 6 21 15 18Q19 17 21 12" stroke="currentColor" stroke-width="1.55" fill="none"/><circle fill="currentColor" cx="21" cy="12" r="1.7"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8c2 2 2 6 0 8m3-11q6 7 0 14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header>
+ <a class="brand" id="homeLink" href="/#collection"><img src="/assets/lost-kuker/mask.svg" width="46" height="46" alt=""><div><strong data-t="brand">The Lost Kuker</strong><small>← A02X STUDIO</small></div></a>
+ <nav><button id="info" data-t="about">About</button>
+ <button id="index"><svg><use href="#all"/></svg><span data-t="all">All prints</span></button>
+ <div class="lang"><button id="en" lang="en">EN</button><button id="bg" lang="bg">БГ</button></div>
+ </nav>
+</header>
+<main>
+ <div id="mount">
+  <div id="stage">
+   <div id="plate"><img id="image" alt="" draggable="false"><canvas id="living" aria-hidden="true" width="1024" height="1536"></canvas></div>
+   <div class="tools"><button id="motion"><svg><use href="#pause"/></svg></button><button id="expand"><svg><use href="#big"/></svg></button></div>
+   <button id="wideRing" hidden><svg><use href="#bell"/></svg></button>
+  </div>
+ </div>
+ <article>
+  <div class="kicker"><span id="counter"></span><svg viewBox="0 0 128 25" class="silk" aria-hidden="true"><path d="M1 13c23-14 40 14 68-4 15-10 14 17 0 11-11-5-6-18 14-13 13 3 22 12 39 5" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="m124 8 4 4-4 4-4-4z" fill="currentColor"/></svg></div>
+  <h1 id="title"></h1>
+  <p id="prose"></p>
+  <div class="action"><button id="ring" class="dark"><svg><use href="#bell"/></svg><span data-t="ring">Ring the bells</span></button><button id="progress"><svg><use href="#thread"/></svg><span id="words">0 / 12</span></button></div>
+  <div id="message" role="status"></div>
+  <div class="annotations"><div class="credit"><span data-t="credit">Inspired by</span> <a id="origin" rel="noopener noreferrer" target="_blank"></a></div>
+    <a class="enquire" id="enquire" href="mailto:usivaylo@gmail.com" data-t="enquire">Ask about this print</a>
+   </div>
+ </article>
+</main>
+<footer><button id="prev" data-t="prev">Previous</button><div id="rail"></div><button id="next" data-t="next">Next</button></footer>
+<dialog id="sheet" aria-labelledby="modalName">
+ <div class="sheetHead"><h2 id="modalName"></h2><button id="dismiss"><svg><use href="#close"/></svg></button></div>
+ <section id="inside"></section>
+</dialog>
+<audio id="sound" preload="auto"></audio>
+<noscript><a href="/studio#lost-kuker">View all 12 prints · Виж всичките 12 творби</a></noscript>
+</body></html>
