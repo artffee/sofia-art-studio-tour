@@ -1,3 +1,4 @@
+import {forms} from './forms.js?v=1';
 // Afterimage · a CPU-projected kinetic sculpture. Coordinates are in camera space.
 // Each small plane is projected with its own local tangent frame and depth.
 const PI=Math.PI, TAU=2*PI, {sin,cos,sqrt,abs,min,max,pow,hypot,floor,round}=Math;
@@ -66,9 +67,10 @@ export class Sculpture {
   }
   // Each image has exactly 168 pieces in the wall, including the pieces sent to the core.
   let lo=Array(n).fill(0);
+  this.byPrint=Array.from({length:n},()=>[]);
   for(let i=0;i<this.n;i++){
    let p=this.points[i];
-   p.slot=lo[p.work]++;
+   p.slot=lo[p.work]++;this.byPrint[p.work].push(p);
   }
   this.dust=Array.from({length:1060},()=>[r(),r(),r(),r(),r()]);
   this.pick=[];this.lines=[];
@@ -275,17 +277,31 @@ export class Sculpture {
   this.nodes=[];
   if(mode===0)this.orbs(t,yaw,pitch,zoom,roll,lines);
   else if(mode===1)this.vortex(t,yaw,pitch,zoom,roll,lines);
-  else this.wall(t,yaw,pitch,zoom,roll,lines,solo);
+  else if(mode===2)this.wall(t,yaw,pitch,zoom,roll,lines,solo);
+  else forms[mode-3](this,t,yaw,pitch,zoom,roll,lines);
+ }
+ // Reuse the image textures without overwriting the full-size view.
+ previewCopy(){
+  const p=Object.assign(Object.create(Sculpture.prototype),this);
+  p.points=this.points.map(tile=>({...tile}));
+  p.byPrint=this.byPrint.map(group=>group.map(tile=>p.points[tile.i]));
+  p.lines=[];p.nodes=[];p.pick=[];p.w=p.h=0;p.bg=null;
+  return p
+ }
+ // An interrupted transition starts from the actual positions on screen.
+ snapshot(){
+  return this.points.map(p=>[p.x,p.y,p.z,p.a,p.b,p.c,p.d,p.o,p.f])
  }
  draw(g,w,h,opts={}){
   const {t=0,mode=0,yaw=0,pitch=0,zoom=1,roll=0,other=-1,blend=0,solo=0}=opts;
   this.stride=this.stride||coprime(this.n);
   this.resize(w,h);this.lines.length=0;this.background(g,t);
-  this.pose(mode,t,yaw,pitch,zoom,roll,ease(1-blend*1.6),solo);
-  if(other!==-1&&blend>0){
+  const frozen=opts.frozen&&other!==-1?opts.frozen:null;
+  if(!frozen)this.pose(mode,t,yaw,pitch,zoom,roll,ease(1-blend*1.6),solo);
+  if(other!==-1&&(blend>0||frozen)){
    const props=['x','y','z','a','b','c','d','o','f'];
-   const temp=this.points.map(p=>props.map(f=>p[f]));
-   this.pose(other,t,yaw,pitch,zoom,roll,ease((blend-.35)*1.6),solo);
+   const temp=frozen||this.snapshot();
+   this.pose(other,opts.otherTime??t,yaw,pitch,zoom,roll,ease((blend-.35)*1.6),solo);
    for(let p of this.points){
     const u=ease((blend-p.j*.235)/.765),wave=sin(u*PI),old=temp[p.i];
     for(let i=0;i<props.length;i++)p[props[i]]=p[props[i]]*u+old[i]*(1-u);
@@ -308,7 +324,7 @@ export class Sculpture {
   this.pick=L;
   let id=0;
   // Dark centers conceal the far-side threads and give the luminous tiles a surface.
-  const globes=(mode===0&&blend<.001)?this.nodes.slice().sort((a,b)=>a.v[2]-b.v[2]):[];
+  const globes=(!frozen&&mode===0&&blend<.001)?this.nodes.slice().sort((a,b)=>a.v[2]-b.v[2]):[];
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality='low';
   for(let p of L){
    while(id<globes.length&&globes[id].v[2]<=p.z){
@@ -327,7 +343,7 @@ export class Sculpture {
    g.drawImage(img,sx*img.width,sy*img.height,sw*img.width,sh*img.height,-.5,-.5,1,1);
   }
   g.setTransform(1,0,0,1,0,0);
-  if(mode===0&&blend===0){
+  if(!frozen&&mode===0&&blend===0){
    const hub=this.nodes[this.nodes.length-1],R=hub.r*hub.xy[2],cx=hub.xy[0],cy=hub.xy[1];
    const halo=g.createRadialGradient(cx-.42*R,cy-.41*R,0,cx-.42*R,cy-.41*R,.83*R);
    halo.addColorStop(0,'rgba(255,230,202,.13)');halo.addColorStop(.43,'rgba(255,178,132,.035)');halo.addColorStop(1,'rgba(250,142,107,0)');

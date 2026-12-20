@@ -1,4 +1,4 @@
-import {ease} from './engine.js';
+import {ease} from './engine.js?v=9.1';
 function e(t,a,b){return ease((t-a)/(b-a))}
 export function camera(t){
  const b=e(t,5.25,7.35),d=e(t,13.3,15.65),solo=e(t,17.05,19.65);

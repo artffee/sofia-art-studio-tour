@@ -1,19 +1,27 @@
-import {Sculpture,clamp} from './engine.js';
-import {camera} from './camera.js';
+import {Sculpture,clamp} from './engine.js?v=9.1';
+import {camera} from './camera.js?v=9.1';
 const $=id=>document.getElementById(id);
 const art=$('art'),ctx=art.getContext('2d',{alpha:false}),archive=$('archive'),detail=$('detail');
 const modes=Array.from(document.querySelectorAll('[data-mode]'));
+const layoutDialog=$('layoutDialog'),compact=matchMedia('(max-width:1200px)');
+const layoutNames=modes.map(b=>b.querySelector('span').dataset.i);
+const layoutIndex=()=>Math.max(0,layoutNames.indexOf(new URL(location.href).searchParams.get('layout')));
 const make=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const audio=$('score'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let scene=null,source=null,originals=null,selected=0,mode=0,dest=0,blend=0,playing=!reduced.matches;
+let scene=null,source=null,originals=null,selected=0,mode=layoutIndex(),dest=mode,blend=0,playing=!reduced.matches;
 let yaw=0,pitch=0,zoom=1,goalY=0,goalP=0,goalZ=1,t=0,last=0,frame=0,lastPointer=null;
 let noticeTimer,importToken=0,sequence=null,soundPref=null;
 const zoomMax=3.35,zoomMin=.45;
-const active=()=>archive.open||detail.open;
+let frozen=null,otherTime=0;
+const active=()=>archive.open||detail.open||layoutDialog.open;
 let saved;
 try{saved=localStorage.getItem('ivosart-lang')}catch{}
 let lang=[new URL(location.href).searchParams.get('lang'),saved].find(l=>l==='bg'||l==='en')||(/^bg/i.test(navigator.language)?'bg':'en');
 const words={
+ kuker:['Kuker','Кукер'],carousel:['Carousel','Въртележка'],bloom:['Bloom','Цвете'],
+ cube:['Cube','Куб'],wave:['Wave','Вълна'],helix:['Helix','Спирала'],
+ layouts:['Layouts','Изгледи'],exitLayouts:['Close layouts','Затвори изгледите'],
+ priorView:['Previous layout','Предишен изглед'],nextView:['Next layout','Следващ изглед'],
  collection:['Collection','Колекция'],orbit:['Orbit','Орбита'],tunnel:['Tunnel','Тунел'],wall:['Wall','Стена'],
  drag:['Drag to rotate','Завърти с плъзгане'],tap:['Tap a tile','Докосни детайл'],
  upload:['Use my images','Мои снимки'],restore:['Restore The Lost Kuker','Върни „Изгубеният кукер“'],
@@ -34,7 +42,7 @@ const words={
  openError:['Use JPEG, PNG, WebP or AVIF in a standard portrait, landscape or square format.','Избери JPEG, PNG, WebP или AVIF в стандартен вертикален, хоризонтален или квадратен формат.'],
  untitled:['Untitled','Без заглавие'],
  personalNote:['Your images stay on this device. Reload the page to return to The Lost Kuker.','Снимките остават на това устройство. Презареди страницата, за да се върнеш при Изгубения кукер.'],
- note:['Each small sphere holds one print. The red threads connect those that share colors. Choose a print to enter its story.','Във всяка малка сфера има по една картина. Червените нишки свързват творбите със сходни цветове. Избери картина, за да влезеш в историята ѝ.']
+ note:['Choose a print to enter its story. In Layouts you can turn the same twelve prints into a Kuker mask, a wave or a carousel.','Избери картина, за да влезеш в историята ѝ. От „Изгледи“ можеш да подредиш дванайсетте картини като кукерска маска, вълна или въртележка.']
 };
 const tr=key=>words[key][lang==='bg'?1:0];
 const own=()=>source&&source!==originals;
@@ -51,7 +59,7 @@ function localize(){
  $('privacy').textContent=tr('privacy');
  $('loading').textContent=tr('loading');
  for(const el of document.querySelectorAll('[data-i]'))el.textContent=tr(el.dataset.i);
- for(const id of ['art','options','collection','views','less','more','resetView','exitDetail','exitIndex','home']){
+ for(const id of ['art','options','collection','views','less','more','resetView','exitDetail','exitIndex','home','exitLayouts','priorView','nextView']){
   $(id).setAttribute('aria-label',tr(id));if($(id).matches('button,a'))$(id).title=tr(id);
  }
  $('artist').textContent=tr(own()?'personal':'title');
@@ -114,7 +122,8 @@ function choose(set){
  }
  if(scene)for(const tx of scene.tex)for(const c of tx.copies)c.close?.();
  source=set;scene=fresh;t=0;selected=0;info();
- yaw=pitch=0;zoom=1;mode=dest=0;blend=0;
+ yaw=pitch=0;zoom=1;mode=dest=layoutIndex();blend=0;frozen=null;
+ clearPreviews();
  $('loading').hidden=true;$('stage').setAttribute('aria-busy','false');$('collection').disabled=false;
  reset()
 }
@@ -149,7 +158,12 @@ function controls(){
  markView(sequence?.view??dest);
 }
 function markView(n){
- modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+ modes.forEach((b,i)=>{
+  b.setAttribute('aria-pressed',String(i===n));
+  b.title=tr(layoutNames[i])+' ('+(i+1)+')';
+  previews[i].button.setAttribute('aria-pressed',String(i===n))
+ });
+ $('views').setAttribute('aria-label',tr('layouts')+' · '+tr(layoutNames[n]))
 }
 function soundState(){
  const on=!audio.paused&&!audio.ended;
@@ -183,7 +197,8 @@ function stopTour(){
  const old=sequence;sequence=null;playing=old.wasPlaying;
  if(old.pose){
   const pose=old.pose;
-  mode=dest=old.view;blend=0;t=pose.t;
+  mode=dest=old.view;blend=0;frozen=null;t=pose.t;
+  useLayoutLink(dest);
   goalY=yaw=pose.yaw;goalP=pitch=pose.pitch;goalZ=zoom=pose.zoom;
  }
  audio.loop=true;
@@ -207,7 +222,7 @@ function tourFrame(elapsed){
   if(!audio.paused&&audio.readyState>=2&&audio.currentTime>0&&!audio.ended)seq.secs=audio.currentTime;
  }
  if(seq.secs>=22||audio.ended&&soundPref!==false){
-  stopTour();mode=dest=2;blend=0;reset();showWork(0);return
+  stopTour();mode=dest=2;blend=0;frozen=null;useLayoutLink(2);reset();showWork(0);return
  }
  const pose=seq.pose=camera(seq.secs);
  const view=pose.blend>.5?pose.other:pose.mode;
@@ -219,6 +234,8 @@ function tourFrame(elapsed){
  if(playing)refresh()
 }
 function resize(){
+ if(frozen){frozen=null;mode=dest;blend=0;t=otherTime}
+ if(layoutDialog.open)queuePreviews();
  let {clientWidth:w,clientHeight:h}=art;
  const pixelRatio=Math.min(devicePixelRatio||1,2.4,Math.sqrt(2350000/(w*h)));
  art.width=Math.max(1,Math.round(w*pixelRatio));art.height=Math.max(1,Math.round(h*pixelRatio));
@@ -230,12 +247,22 @@ function reset(){
  if(reduced.matches){zoom=1;yaw=pitch=0}
  controls();refresh()
 }
+function useLayoutLink(n){
+ const url=new URL(location.href);
+ url.searchParams.set('layout',layoutNames[n]);
+ history.replaceState(null,'',url);
+}
 function go(next){
- stopTour();
- if(dest===next&&dest!==mode)return;
- if(dest!==mode&&blend>.5)mode=dest;
- dest=next;blend=0;if(reduced.matches)mode=dest;
- reset();hideHint()
+ if(!scene)return;
+ stopTour();hideHover();
+ if(next===dest&&dest!==mode)return;
+ if(dest!==next){
+  frozen=mode!==dest&&blend>0?scene.snapshot():null;
+  if(frozen)mode=dest;
+  dest=next;blend=0;otherTime=0;
+  if(reduced.matches){mode=dest;t=0;frozen=null}
+ }
+ useLayoutLink(next);reset();hideHint()
 }
 function hideHint(){$('hint').classList.add('hide')}
 function pause(){
@@ -256,8 +283,9 @@ function loop(now){
  const dt=Math.min(.09,elapsed);
  if(playing)t+=dt;
  if(dest!==mode){
-   blend+=elapsed/1.35;
-   if(blend>=1){mode=dest;blend=0}
+   blend+=elapsed/1.07;
+   if(playing)otherTime+=dt;
+   if(blend>=1){mode=dest;blend=0;frozen=null;t=otherTime}
  }
  const f=reduced.matches?1:1-Math.exp(-dt*13);
  yaw+=(goalY-yaw)*f;pitch+=(goalP-pitch)*f;zoom+=(goalZ-zoom)*f;
@@ -267,9 +295,10 @@ function loop(now){
  if(aspect<.78&&aspect>.56)fit=.94;
  if(aspect>=.78&&aspect<1.38)fit=.86;
  if(innerHeight<650&&aspect<.78)fit=.86;
+ if(innerHeight<650&&aspect<.78)fit-=.09*((mode>=7?1-blend:0)+(dest>=7?blend:0));
  if(innerHeight<530&&aspect>1)fit=.915;
  {
-  scene.draw(ctx,art.width,art.height,{mode,t,yaw,pitch,zoom:zoom*fit,other:dest,blend});
+  scene.draw(ctx,art.width,art.height,{mode,t,yaw,pitch,zoom:zoom*fit,other:dest,blend,otherTime,frozen});
 
   if(lastPointer)hover(...lastPointer)
  }
@@ -328,12 +357,69 @@ art.addEventListener('wheel',e=>{e.preventDefault();scale(goalZ*Math.exp(-clamp(
 $('less').onclick=()=>scale(goalZ/1.23);$('more').onclick=()=>scale(goalZ*1.23);
 $('resetView').onclick=()=>{stopTour();t=0;reset();$('hint').classList.remove('hide')};
 $('motion').onclick=pause;
-modes.forEach((b,i)=>b.onclick=()=>go(i));
+modes.forEach((b,i)=>b.onclick=()=>compact.matches?openLayouts():go(i));
+$('priorView').onclick=()=>go(((sequence?.view??dest)+modes.length-1)%modes.length);
+$('nextView').onclick=()=>go(((sequence?.view??dest)+1)%modes.length);
+$('layouts').onclick=openLayouts;
+$('exitLayouts').onclick=()=>layoutDialog.close();
+const previews=modes.map((b,i)=>{
+ const button=document.createElement('button'),label=document.createElement('span'),canvas=make(2,2);
+ const key=document.createElement('small');key.textContent=num(i);key.setAttribute('aria-hidden','true');
+ canvas.setAttribute('aria-hidden','true');label.dataset.i=layoutNames[i];
+ const icon=b.querySelector('svg').cloneNode(true);
+ icon.classList.add('waiting');icon.setAttribute('aria-hidden','true');
+ button.append(canvas,icon,label,key);
+ button.setAttribute('aria-keyshortcuts',String(i+1));
+ button.onclick=()=>{layoutDialog.close();go(i)};
+ $('layoutGrid').appendChild(button);
+ return {button,canvas,icon}
+});
+let previewFrame=0;
+function clearPreviews(){
+ cancelAnimationFrame(previewFrame);
+ for(const p of previews){p.canvas.width=p.canvas.height=2;p.icon.removeAttribute('hidden')}
+}
+function queuePreviews(){
+ cancelAnimationFrame(previewFrame);
+ // Keep the gallery's picking coordinates and camera separate from the miniatures.
+ let preview=null,i=0;
+ function step(){
+  if(!layoutDialog.open||!scene)return;
+  const canvas=previews[i].canvas;
+  const w=Math.min(520,Math.max(250,Math.round(canvas.clientWidth*1.7)));
+  const h=Math.round(w*canvas.clientHeight/Math.max(1,canvas.clientWidth));
+  if(canvas.width!==w||canvas.height!==h){
+   if(!preview)preview=scene.previewCopy();
+   canvas.width=w;canvas.height=h;
+   const time=[1.6,2.1,0,0,0,.49,.42,.25,.6][i],fit=[.9,.76,.98,.98,.94,.98,.94,.87,.94][i];
+   preview.draw(canvas.getContext('2d',{alpha:false}),w,h,{mode:i,t:time,zoom:fit});
+   previews[i].icon.setAttribute('hidden','')
+  }
+  if(++i<previews.length)previewFrame=requestAnimationFrame(step);
+ }
+ previewFrame=requestAnimationFrame(step)
+}
+function openLayouts(){
+ if(!scene||active())return;
+ stopTour();hideHover();layoutDialog.showModal();
+ previews[dest].button.focus({preventScroll:true});queuePreviews()
+}
+layoutDialog.addEventListener('close',()=>cancelAnimationFrame(previewFrame));
 $('collection').onclick=openIndex;$('exitIndex').onclick=()=>archive.close();$('exitDetail').onclick=()=>detail.close();
 $('toIndex').onclick=openIndex;$('next').onclick=()=>setArtwork(selected+1);$('prev').onclick=()=>setArtwork(selected-1);
-for(const dlg of [detail,archive])dlg.addEventListener('close',()=>{last=0;refresh()});
+for(const dlg of [detail,archive,layoutDialog])dlg.addEventListener('close',()=>{last=0;refresh()});
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||!scene)return;
+ if(layoutDialog.open){
+  if(/^[1-9]$/.test(e.key)){e.preventDefault();layoutDialog.close();go(+e.key-1)}
+  if(e.key.toLowerCase()==='l'){e.preventDefault();layoutDialog.close()}
+  if(e.key.startsWith('Arrow')){
+   const i=previews.findIndex(p=>p.button===document.activeElement);
+   const shift={ArrowLeft:-1,ArrowRight:1,ArrowUp:-3,ArrowDown:3}[e.key];
+   if(i>=0&&shift){e.preventDefault();previews[(i+shift+previews.length)%previews.length].button.focus()}
+  }
+  return
+ }
  if(active()){
   if(detail.open&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();setArtwork(selected+(e.key==='ArrowRight'?1:-1))}
   return
@@ -350,7 +436,8 @@ document.addEventListener('keydown',e=>{
   case '+':case '=':scale(goalZ*1.18);break;
   case '-':scale(goalZ/1.18);break;
   case '0':stopTour();reset();break;
-  case '1':case '2':case '3':go(+e.key-1);break;
+  case 'l':case 'L':openLayouts();break;
+  case '1':case '2':case '3':case '4':case '5':case '6':case '7':case '8':case '9':go(+e.key-1);break;
   case 'Enter':openIndex();break;
   default:return
  }
@@ -395,5 +482,5 @@ document.addEventListener('visibilitychange',()=>{
  else if(resumeSound){resumeSound=false;soundOn()}
  last=0;refresh()
 });
-reduced.addEventListener('change',e=>{if(e.matches){stopTour();playing=false;blend=0;mode=dest;controls();refresh()}});
+reduced.addEventListener('change',e=>{if(e.matches){stopTour();playing=false;blend=0;mode=dest;frozen=null;controls();refresh()}});
 main();
