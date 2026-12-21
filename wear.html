@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131313"><title>A02X Wear Lab · The Kuker Hoodie</title><meta name="description" content="Watch an A02X Kuker hoodie take shape in 3D. Explore colorways and request custom wearable art in Sofia."><link rel="canonical" href="https://a02xstudio.com/wear"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/wear/wear.css?v=1"><script defer src="/_vercel/insights/script.js"></script></head>
+<body>
+<header><a href="/studio" class="brand">A02X<span> / STUDIO</span></a><a href="/studio" class="collection"><span lang="en">← Collection</span><span lang="bg">← Колекция</span></a><button type="button" class="language" id="lang" aria-label="Change language">EN / БГ</button></header>
+<main>
+<section class="viewer" aria-label="Interactive hoodie model">
+<div class="scene">
+<div class="scene-title"><span>WEAR LAB</span><span class="live"><i></i> 360°</span></div>
+<div class="floor"></div><canvas id="model" tabindex="0" aria-label="Three-dimensional hoodie. Drag or use arrow keys to rotate."></canvas><canvas id="threads" aria-hidden="true"></canvas>
+<div id="fallback" hidden><img src="/assets/lost-kuker/mask.svg" alt="A02X Kuker"><p lang="en">3D is unavailable on this device.</p><p lang="bg">3D не е достъпно на това устройство.</p></div>
+<div class="scene-bottom"><p id="status" aria-live="polite"></p><div class="view-controls"><button type="button" id="front"><span lang="en">Front</span><span lang="bg">Отпред</span></button><button type="button" id="back"><span lang="en">Back</span><span lang="bg">Отзад</span></button><button type="button" id="spin" aria-pressed="false">360°</button></div></div>
+</div>
+<div class="scene-foot"><span lang="en">Drag to rotate</span><span lang="bg">Плъзни за завъртане</span><button type="button" id="replay">↻ <span lang="en">Replay creation</span><span lang="bg">Създаване отново</span></button></div>
+</section>
+<section class="config"><div class="intro"><p class="edition">A02X / KUKER</p><h1 lang="en">Wear your<br> rebellion.</h1><h1 lang="bg">Носи своя<br> бунт.</h1><p lang="en" class="lead">Ancient ritual. Modern streetwear. The Kuker hoodie takes shape, thread by thread.</p><p lang="bg" class="lead">Древен ритуал. Съвременен стил. Кукерският суитшърт оживява нишка по нишка.</p></div>
+<div class="details"><div class="detail-title"><h2 lang="en">Fabric color</h2><h2 lang="bg">Цвят на плата</h2><span id="colorName"></span></div><div class="colors" id="colors" role="group" aria-label="Garment color"></div>
+<div class="detail-title print-title"><h2 lang="en">Kuker artwork</h2><h2 lang="bg">Кукерска творба</h2></div><div class="prints"><button type="button" data-art="mask" class="art"><img src="/assets/lost-kuker/mask.svg" alt=""><span lang="en">The Guardian</span><span lang="bg">Пазителят</span></button><button type="button" data-art="minimal" class="art"><span class="monogram">A<span>02</span>X</span><span lang="en">Studio mark</span><span lang="bg">Знакът на ателието</span></button></div>
+</div>
+<div class="actions"><a id="inquiry" class="primary" href="mailto:usivaylo@gmail.com"><span lang="en">Request this design</span><span lang="bg">Попитай за изработка</span> <span>›</span></a><button id="share" type="button" class="secondary"><span lang="en">Share design</span><span lang="bg">Сподели дизайн</span></button><p class="note" lang="en">Digital concept preview. Materials, fit, price and availability are confirmed by the studio before production.</p><p class="note" lang="bg">Дигитална концепция. Материята, размерът, цената и наличността се уточняват с ателието преди изработка.</p><p id="shared" role="status"></p></div>
+</section></main>
+<footer><span>A02X STUDIO · SOFIA, BULGARIA</span><a href="/studio"><span lang="en">Explore the collection ›</span><span lang="bg">Разгледай колекцията ›</span></a></footer><script src="/assets/wear/wear.js?v=1" defer></script></body></html>
