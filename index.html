@@ -70,7 +70,13 @@
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <style>html:lang(bg) .wheel-en,html:not(:lang(bg)) .wheel-bg{display:none!important}</style>
-<link rel="stylesheet" href="/tarot-preview.css"></head>
+<link rel="stylesheet" href="/tarot-preview.css"><style>
+#kuker-book{scroll-margin-top:100px;display:grid;grid-template-columns: minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,68px);align-items:center;margin:50px 0;padding:40px 0;border-block:1px solid #a48b6144}
+#kuker-book img{width:min(100%,290px);height:auto;margin:auto;display:block}
+html[lang^=bg] #kuker-book .book-en,html:not([lang^=bg]) #kuker-book .book-bg{display:none}
+#kuker-book .lost-actions{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:720px){#kuker-book{grid-template-columns:100%}#kuker-book img{width:min(70%,245px)}}
+</style></head>
 <body>
   <!-- Brush-stroke scroll progress -->
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -446,6 +452,17 @@
             <a class="lost-browse" data-afterimage href="/afterimage" data-i18n="ax.afterimage">Afterimage · 3D tour</a>
             <a class="lost-browse" href="/studio#lost-kuker" data-i18n="ax.lostBrowse">View all 12 prints</a>
           </div>
+        </div>
+      </article>
+      <article id="kuker-book" aria-label="Kuker · Orion Saint">
+        <div><img class="book-en" loading="lazy" src="/cover-EN.jpg" alt=""><img class="book-bg" loading="lazy" src="/cover-BG.jpg" alt=""></div>
+        <div class="lost-copy">
+          <p class="kicker">Orion Saint · A5 · 108 <span class="book-bg">страници</span><span class="book-en">pages</span></p>
+          <h3 class="book-en">Kuker. The Things I Never Said</h3>
+          <h3 class="book-bg">Кукер. Нещата, които не казах</h3>
+          <p class="lost-intro book-en">A Kuker can scare evil out of a whole village. Can he say sorry to his brother? Follow his story and fill 53 pages with your own words and drawings.</p>
+          <p class="lost-intro book-bg">Един кукер може да прогони злото от цяло село. А може ли да каже „Извинявай“ на брат си? Прочети историята му и запълни 53 страници със свои думи и рисунки.</p>
+          <div class="lost-actions"><a class="btn btn--ghost" href="/Kuker-BG.pdf" lang="bg" download>Български PDF ↓</a><a class="btn btn--ghost" href="/Kuker-EN.pdf" lang="en" download>English PDF ↓</a></div>
         </div>
       </article>
       <div class="works"><a href="/fortune"><img loading="lazy" src="/kuker-friends.webp" alt=""><span data-i18n="ax.work0">Draw a Kuker fortune</span> ↗</a><a href="https://mysterytarotcard.com/pages/deck/kukeri-cosmic-guardians"><span class="tarot-preview"><img src="/assets/kg02.webp" width="613" height="1050" loading="lazy" alt="The High Priestess · Висшата жрица"><img src="/assets/kg17.webp" width="613" height="1050" loading="lazy" alt="The Star · Звездата"><img src="/assets/kg01.webp" width="613" height="1050" loading="lazy" alt="The Magician · Магът"></span><span data-i18n="ax.work1">Explore the tarot deck</span> ↗</a><a href="mailto:usivaylo@gmail.com?subject=A02X%20custom%20piece"><img loading="lazy" src="/assets/photos/silver-rings.webp" alt=""><span data-i18n="ax.work2">Ask about a custom piece</span> ↗</a></div><a class="btn btn--ghost" href="/studio"><span data-i18n="ax.all">Full collection</span></a></section>
