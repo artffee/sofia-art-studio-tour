@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/assets/kuker-bubble/">
+<meta charset="utf-8">
+<title>Kuker bubble game</title>
+<meta name="claude:search" content="A bubble puzzle game for phones with eight original furry kukers, Bulgarian ritual figures with horned masks and bells, modelled in 3D. Tap kukers out of bubbles to send three of a kind to each village house and ring the bad spirit out. A five-place bench holds the rest. Kukers with a glowing bell set off powers: charge, howl, carry, swap. Match-three sorting game in a snowy night village, in English and Bulgarian.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:Dough;src:url(font.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Dough;src:url(font-cyr.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{color-scheme:light;--ink:#22305f;--milk:#fffaf0;--pink:#e5303f;--pinkd:#9c1626;--sky:#2b3585}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--sky);font:900 17px/1.4 Dough,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;color:var(--milk);touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#back{position:fixed;inset:-40px;background:url(world.webp) center/cover;filter:blur(14px) brightness(.8)}
+#stage{position:absolute;inset:0;margin:auto;overflow:hidden;background:url(world.webp) center bottom/cover}
+#stage::after{content:"";position:absolute;inset:0;background:#232a78;opacity:.34;z-index:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;outline:none}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--milk);outline-offset:3px}
+.big{background:var(--pink);box-shadow:0 6px 0 var(--pinkd);border-radius:30px;font-size:24px;padding:12px 44px 14px;min-height:60px}
+.big:active,.tool:active{transform:translateY(4px);box-shadow:none}
+.icon{position:absolute;z-index:3;top:3px;width:44px;height:44px;background:none;display:grid;place-items:center}
+.icon svg{width:25px;height:25px;fill:none;stroke:var(--milk);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #22305f99)}
+#lang{font-size:18px;left:6px;width:auto;padding:0 10px;text-shadow:0 1px 2px #0c1144}#snd{right:4px}#again{right:46px}
+.off .on{display:none}#snd:not(.off) .no{display:none}
+#tool{position:absolute;z-index:3;left:50%;bottom:9px;translate:-50% 0;background:var(--milk);color:var(--ink);box-shadow:0 4px 0 #aebfe4;border-radius:24px;padding:8px 22px 9px;min-height:44px;white-space:nowrap}
+#tool:disabled{opacity:.45;cursor:default}
+#tool.call{animation:call .7s infinite alternate ease-in-out}
+@keyframes call{to{scale:1.1;background:#ffd84a}}
+.over{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px 24px}
+.over[hidden]{display:none}
+#start{background:#1c2468b0}
+#start img{width:min(92%,47vh);display:block;margin-bottom:-4px;filter:drop-shadow(0 12px 14px #0c114466);animation:bob 3s infinite alternate ease-in-out}
+@keyframes bob{to{transform:translateY(-8px)}}
+#start p{max-width:300px;font-size:18px;line-height:1.35;text-wrap:balance}
+#pow{background:#1a2060f0;gap:12px;z-index:5}
+#pow h2{font-size:32px;line-height:1.1;text-wrap:balance}
+#list{list-style:none;padding:0;width:100%;max-width:340px;overflow-y:auto;touch-action:pan-y;display:grid;gap:8px}
+#list li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;text-align:left;font-size:15px;line-height:1.25;min-height:62px}
+#list b{display:block;font-size:19px;color:#ffd23b}
+#list i{width:62px;height:62px;background:url(kukers.webp) 0 0/800% 300%}
+#list.one li{grid-template-columns:1fr;justify-items:center;text-align:center;font-size:19px;gap:8px}
+#list.one i{width:min(230px,34vh);height:min(230px,34vh)}
+#list.one b{font-size:28px;margin-bottom:4px}
+#list .shut{opacity:.55}#list .shut i{filter:brightness(0)}
+#info{top:auto;bottom:9px;right:8px;background:#fffaf0;color:var(--ink);border-radius:50%;font-size:22px;box-shadow:0 4px 0 #aebfe4}
+#end{justify-content:flex-end;padding-bottom:13%;background:linear-gradient(#1c246800 45%,#1c2468e6 75%)}
+#end h2{font-size:38px;line-height:1.05;text-wrap:balance}
+#end p{max-width:300px;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="back"></div>
+<main id="stage">
+<canvas id="c" tabindex="0" aria-label="Game board. Arrow keys choose a kuker, Enter sends it."></canvas>
+<button class="icon" id="again" aria-label="Restart level"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg></button>
+<button class="icon" id="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18.200 6.200a8.300 8.300 0 0 1 0 11.600"/><path class="no" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+<button id="tool"></button>
+<button class="icon" id="info">?</button>
+<section class="over" id="start">
+<img src="hero.webp" alt="Eight furry kukers with horned masks and bells chasing two purple spirits">
+<p id="h1">Tap a kuker and it runs to the house that calls it. Three kukers ring out the bad spirit!</p>
+<p id="h2">Kukers nobody called wait on the bench. Only five fit.</p>
+<button class="big" id="play">Play</button>
+<button class="icon" id="lang" aria-label="Смени на български">БГ</button>
+</section>
+<section class="over" id="pow" hidden><h2 id="pt"></h2><ul id="list"></ul><button class="big" id="pb"></button></section>
+<section class="over" id="end" hidden><h2 id="et"></h2><p id="ep"></p><button class="big" id="eb"></button></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), cv=$('c'), g=cv.getContext('2d'), stage=$('stage');
+const KIND=['ram','goat','bull','bird','hat','stag','sun','wolf'];
+const FACE={open:0,blink:1,happy:2};
+const FUR=['#fffaf0','#3a3650','#ff7a2e','#38d6d9','#ff7ab8','#93d14a','#ffd83a','#a78bff'];
+// ---- every timing and size in one place ----
+const T={charge:.3,gap:.09,fly:.44,cheer:.95,leave:.3,arrive:.5,pop:.3,hint:5,calm:.9};
+const S={W:390,mugY:55,mugW:98,shelfY:154,trayY:178,trayW:346,cookie:27,sprite:75};
+const RAD=[0,44,58,63,70,77];
+// [kinds of cookie, spirits to chase out, how scarce the orders are, how many mugs stand out at once]
+const TWO=.3, LEVELS=[[4,6,0,4],[6,9,.7,4],[7,12,.95,4],[7,14,.8,3],[8,16,.9,3],[8,19,1,3]];
+const levelSpec=n=>LEVELS[n-1]||[8,Math.min(26,14+n),n%4==3?TWO:.88,n%4==3?2:3];
+// ---- powers: which level brings each one, in the order of KIND ----
+const UNLOCK=[8,10,2,3,12,14,5,6], open=n=>[...UNLOCK.keys()].filter(t=>UNLOCK[t]<=n);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('kuk.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kuk.'+k,JSON.stringify(v))}catch{}}};
+const calmMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const img={}; let ready=0;
+for(const n of ['kukers','houses','bench','bubble','ledge','spirit','bell']){const i=new Image();i.onload=()=>ready++;i.src=n+'.webp';img[n]=i}
+
+// ---- words ----
+const SAY={en:{level:'Level',h1:$('h1').textContent,h2:$('h2').textContent,play:'Play',playL:'Play level ',tool:'Free the bench',used:'Helper used',next:'Next level',again:'Try again',
+ win:['','That was close!','Spirits chased away!','The village is safe!'],perfect:'The bench never filled up.',tip:h=>'Keep the bench from filling up'+(h?' and skip the helper':'')+' to earn all three bells.',lose:'The bench is full',lost:(h,n)=>`Spirits chased out: ${h} of ${n}. Keep one place free.`},
+bg:{level:'Ниво',h1:'Докосни кукер и той хуква към къщата, която го вика. Трима кукери прогонват злия дух!',h2:'Кукерите, които никой не е викал, чакат на пейката. Има място само за петима.',play:'Играй',playL:'Играй ниво ',tool:'Освободи пейката',used:'Помощта е използвана',next:'Следващо ниво',again:'Опитай пак',
+ win:['','На косъм!','Духовете избягаха!','Селото е спасено!'],perfect:'Пейката нито веднъж не се напълни.',tip:h=>'За три звънеца не пълни пейката'+(h?' и не ползвай помощта':'')+'.',lose:'Пейката е пълна',lost:(h,n)=>`Прогонени духове: ${h} от ${n}. Пази едно свободно място.`}};
+Object.assign(SAY.en,{fresh:'New power!',freshes:'New powers!',book:'Kuker powers',go:"Let's go",back:'Back',at:n=>'Joins at level '+n,note:'Tap a kuker with a glowing bell to set off its power.',names:['Ram','Goat','Bull','Bird','Tall hat','Stag','Sun','Wolf'],does:['Butts the bubbles and brings called kukers down into view.','Makes an empty house call a kuker you have plenty of.','Charges the nearest bubble and bursts it.','Carries one kuker off the bench.','Pulls two called kukers out of its hat.','Gives you one more “Free the bench”.','Joins any house, whoever it calls.','Howls, and wolves in view run to a house.']});
+Object.assign(SAY.bg,{fresh:'Нова сила!',freshes:'Нови сили!',book:'Силите на кукерите',go:'Давай',back:'Назад',at:n=>'Идва на ниво '+n,note:'Докосни кукер със светещ звънец и силата му се включва.',names:['Овен','Козел','Бик','Птица','Шапка','Елен','Слънце','Вълк'],does:['Блъска балоните и сваля кукери, които къщите викат.','Кара празна къща да повика кукер, от който имаш много.','Засилва се към най-близкия балон и го пука.','Отнася един кукер от пейката.','Вади от шапката си двама кукери, които къщите викат.','Дава ти още едно „Освободи пейката“.','Влиза във всяка къща, когото и да вика тя.','Вие и вълците наоколо хукват към къща.']});
+let lang=store.get('lang',(()=>{try{return localStorage.getItem('ivosart-lang')==='en'?'en':'bg'}catch{return 'bg'}})()),W=SAY[lang];
+function words(){W=SAY[lang];$('info').setAttribute('aria-label',W.book);document.documentElement.lang=lang;$('h1').textContent=W.h1;$('h2').textContent=W.h2;$('play').textContent=level>1?W.playL+level:W.play;$('lang').textContent=lang=='en'?'БГ':'EN';$('lang').setAttribute('aria-label',lang=='en'?'Смени на български':'Switch to English')}
+
+// ---- sound: all synthesised ----
+let ac,master,music,muted=store.get('muted',false),nextNote=0,noteI=0;
+function wake(){ if(!ac){try{ac=new(window.AudioContext||webkitAudioContext)()}catch{return} master=ac.createGain();master.gain.value=muted?0:.5;master.connect(ac.destination);music=ac.createGain();music.gain.value=.16;music.connect(master);nextNote=ac.currentTime+.3} if(ac.state=='suspended')ac.resume().catch(()=>{}) }
+function tone(f,t0,d,v=.3,type='sine',f2,out){ if(!ac)return; const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+t0; o.type=type;o.frequency.setValueAtTime(f,t); if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d); a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.008);a.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(a).connect(out||master);o.start(t);o.stop(t+d+.05)}
+let nbuf; function noise(t0,d,v,fr,q=1){ if(!ac)return; if(!nbuf){nbuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const a=nbuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1} const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain(),t=ac.currentTime+t0; s.buffer=nbuf;f.type='bandpass';f.frequency.value=fr;f.Q.value=q;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(a).connect(master);s.start(t);s.stop(t+d)}
+const PENTA=[523,587,659,784,880,1047,1175,1319,1568];
+// a hand-beaten herder's bell: detuned partials over a dull clank
+function clang(f,t,v){[[1,.9,1],[1.51,.5,.6],[2.13,.35,.5],[2.94,.2,.3],[4.2,.12,.18]].forEach(([m,a,d])=>tone(f*m,t,d,v*a,m==1?'triangle':'sine'));noise(t,.03,v*.8,f*5,2)}
+const thump=(t,v)=>{tone(120,t,.2,v,'sine',48);noise(t,.04,v*.5,300)};
+const snd={ tap:()=>{clang(720,0,.12);clang(860,.07,.08)}, plop:n=>{thump(0,.5);clang([330,370,440,494,554,587,659,740,880][n],.02,.2)},
+ tray:()=>{noise(0,.05,.3,900,2);tone(180,0,.1,.25,'triangle',120)}, power:t=>{clang(980,0,.16);clang(1310,.08,.14);if(t==7){tone(300,.05,.55,.22,'triangle',620);tone(620,.55,.6,.2,'triangle',390)}else if(t==2||t==0){thump(.05,.6);thump(.18,.6);thump(.3,.8)}else[0,3,5].forEach((k,i)=>tone(PENTA[k],.1+i*.07,.4,.15,'triangle'))}, pop:()=>{noise(0,.06,.35,3200,.8);tone(900,0,.09,.2,'sine',1700)},
+ full:()=>{for(let i=0;i<6;i++)clang([330,440,392][i%3],i*.13,.2);thump(0,.6);thump(.26,.5);thump(.52,.6);tone(520,.1,.75,.12,'sawtooth',1900)}, no:()=>{tone(200,0,.12,.25,'triangle',150);tone(170,.12,.16,.25,'triangle',120)},
+ win:()=>{for(let i=0;i<14;i++)clang([294,440,370,587,330][i%5],i*.12,.16);for(let i=0;i<5;i++)thump(i*.36,.5)}, lose:()=>{[392,370,311,294].forEach((f,i)=>tone(f,i*.2,.5,.22,'triangle'));tone(300,.8,.7,.1,'sawtooth',130)}};
+// seven-beat dance (2+2+3): drum, small bells and a pipe tune written for this game
+const D={d:587,e:622,f:740,g:784,a:880,b:932,c:1047,D:1175};
+const TUNE='d.f.g.a|a.g.fg.|f.g.a.b|a.....-|D.c.bab|a.g.f.g|f.e.f.g|d.....-|a.a.bab|c.b.a..|b.a.gag|f.....-|g.f.e.f|g.a.g.f|e.f.e.e|d.....-'.split('|').join('');
+function tuneTick(){ if(!ac||ac.state!='running'||muted)return; if(nextNote<ac.currentTime-1)nextNote=ac.currentTime+.1;
+ while(nextNote<ac.currentTime+.25){const i=noteI%TUNE.length,b=i%7,t=nextNote-ac.currentTime,f=D[TUNE[i]]; if(f){tone(f,t,.42,.34,'triangle',0,music);tone(f*2,t,.2,.07,'sine',0,music)}
+  if(b==0)tone(105,t,.26,1,'sine',52,music);else if(b==2||b==4)tone(170,t,.12,.5,'triangle',90,music); if(b==4||b==6)tone(1480,t,.12,.12,'triangle',0,music); nextNote+=.185;noteI++} }
+
+// ---- state ----
+let H=780,k=1,floor=700,fieldTop=250,level=store.get('level',1),mode='start',time=0;
+let bubbles=[],queue=[],mugs=[],tray=[],fly=[],bits=[],rings=[],total=0,done=0,combo=0,helps=1,helped=false,everFull=false,floats=[],fx=[],paused=false,quake=0,idle=0,stillFor=0,shake=0,endT=0,stars=0,saved=0,sel=null,trayPulse=0;
+const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+const shuffle=a=>{for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ease=t=>1-(1-t)**3, back=t=>{const c=1.9;return 1+(c+1)*(t-1)**3+c*(t-1)**2};
+const mugX=i=>S.W/2+(i-(mugs.length-1)/2)*(mugs.length==4?97.5:118), slotX=i=>S.W/2+(i-2)*S.trayW*1.04/5.6, slotY=()=>S.trayY+S.trayW/8;
+
+function mkCookie(t){return{t,x:0,y:0,px:0,py:0,a:rnd(-.12,.12),va:0,blink:rnd(1,6),hop:0}}
+function mkBubble(cs,x,y){const r=RAD[cs.length]; const b={x,y,px:x,py:y,r:r,cs,born:time,wob:0,ph:rnd(6)}; cs.forEach((c,i)=>{const a=i/cs.length*6.283+.6,d=cs.length>1?r*.5:0;c.x=c.px=Math.cos(a)*d;c.y=c.py=Math.sin(a)*d;c.b=b});return b}
+function begin(n){
+ level=n;store.set('level',n);const[kinds,triples]=levelSpec(n);
+ const got=open(n),newest=got.sort((a,b)=>UNLOCK[b]-UNLOCK[a])[0];let use=shuffle([...KIND.keys()]);if(got.length)use=[newest,...use.filter(t=>t!=newest)];use=use.slice(0,kinds);let all=[];
+ for(let i=0;i<triples;i++){const t=use[i%kinds];all.push(t,t,t)}
+ total=all.length;done=0;saved=0;shuffle(all);bubbles=[];queue=[];tray=[null,null,null,null,null];fly=[];bits=[];rings=[];combo=0;helped=everFull=false;helps=1;floats=[];fx=[];quake=0;idle=stillFor=0;sel=null;
+ while(all.length){let m=2+(Math.random()*4|0);if(all.length-m==1)m=Math.min(5,m+1);queue.push(all.splice(0,m).map(mkCookie))}
+ let y=fieldTop+60,i=0; while(queue.length){const x=[70,195,320][i%3]+rnd(-8,8);bubbles.push(mkBubble(queue.shift(),x,y-(i%3)*18));if(i++%3==2)y-=150}
+ // hand out glowing bells: the newest power low down where it is met early, the rest anywhere
+ if(got.length){const first=bubbles.flatMap(b=>b.cs).find(c=>c.t==newest);first.pow=true;let give=Math.max(1,Math.round(total/11)-1);for(const c of shuffle(bubbles.flatMap(b=>b.cs))){if(!give)break;if(got.includes(c.t)&&!c.b.cs.some(o=>o.pow)){c.pow=true;give--}}}
+ // settle the first rows out of sight, so the level opens calm
+ const out=levelSpec(n)[3];mugs=[...Array(out).keys()].map(i=>({i,t:-1,n:0,inn:[],st:'none',a:0,sq:0}));
+ for(let s=0;s<260;s++)physics(1/60);
+ bubbles.forEach(b=>{b.y-=H*.55;b.py=b.y});
+ mugs.forEach((m,i)=>{order(m);m.a=-.12*i});
+ mode='play';$('start').hidden=true;$('end').hidden=true;$('tool').hidden=$('again').hidden=$('info').hidden=false;tool();
+ const met=store.get('met',[]),fresh=got.filter(t=>!met.includes(t)).reverse();if(fresh.length){store.set('met',[...met,...fresh]);cards(fresh)}
+}
+// the card for a new power, and the book of all eight
+function cards(fresh){paused=true;const L=$('list'),all=!fresh;fresh=fresh||[...UNLOCK.keys()].sort((a,b)=>UNLOCK[a]-UNLOCK[b]);L.className=fresh.length==1?'one':'';
+ $('pt').textContent=all?W.book:fresh.length>1?W.freshes:W.fresh;$('pb').textContent=all?W.back:W.go;
+ L.replaceChildren(...fresh.map(t=>{const li=document.createElement('li'),i=document.createElement('i'),d=document.createElement('div'),b=document.createElement('b'),shut=all&&UNLOCK[t]>level;i.style.backgroundPosition=`${t/7*100}% ${shut?0:100}%`;b.textContent=W.names[t];d.append(b,shut?W.at(UNLOCK[t]):W.does[t]);if(shut)li.className='shut';li.append(i,d);return li}),(()=>{const li=document.createElement('li');li.style.cssText='display:block;min-height:0;text-align:center;font-size:15px;opacity:.85';li.textContent=W.note;return li})());
+ $('pow').hidden=false;$('pb').focus({preventScroll:true})}
+const visible=c=>c.b.y+c.y>fieldTop+12;
+const inField=()=>bubbles.flatMap(b=>b.cs);
+// which cookie does the next mug ask for? Harder levels ask for scarcer ones
+function tally(m){
+ const left=Array(8).fill(0),seen=Array(8).fill(0),wait=Array(8).fill(0);
+ for(const c of inField()){left[c.t]++;if(visible(c))seen[c.t]++}
+ for(const c of tray)if(c){left[c.t]++;wait[c.t]++}
+ for(const o of mugs)if(o!==m&&o.st!='none'&&o.st!='go')left[o.t]-=3-o.n;
+ return{left,seen,wait}
+}
+function order(m){
+ const{left,seen,wait}=tally(m);
+ let opt=[...left.keys()].filter(t=>left[t]>=3); if(!opt.length){m.st='none';m.t=-1;return}
+ const fresh=opt.filter(t=>!mugs.some(o=>o!==m&&o.t==t&&o.st=='on')); if(fresh.length)opt=fresh;
+ opt.sort((a,b)=>(seen[b]+wait[b]*2)-(seen[a]+wait[a]*2)+rnd(-.4,.4));
+ const hard=levelSpec(level)[2]; m.t=Math.random()<hard?opt[opt.length-1-(Math.random()*Math.min(2,opt.length)|0)]:opt[0];
+ m.n=0;m.inn=[];m.st='on';m.a=0;m.c=(m.c??m.i-1)+1&3;
+}
+const wantBy=t=>mugs.filter(m=>m.st=='on'&&m.t==t&&m.n<3).sort((a,b)=>b.n-a.n)[0];
+function launch(c,x,y,m,slot,wait=0,quiet){ if(m)c.si=m.n-1; fly.push({c,x0:x,y0:y,m,slot,t:-wait/T.fly,quiet,a:c.a}) }
+function send(c,x,y){ const m=wantBy(c.t); if(m){m.n++;launch(c,x,y,m);return true} const s=tray.indexOf(null); if(s<0)return false; tray[s]=c;c.land=false;launch(c,x,y,null,s);return true }
+function detach(c){const b=c.b;b.cs.splice(b.cs.indexOf(c),1);b.wob=1;c.b=null;if(sel===c)sel=null;if(!b.cs.length)b.dead=time}
+function crumbs(x,y,t,n=5){for(let i=0;i<n;i++)bits.push({x,y,vx:rnd(-90,90),vy:rnd(-140,20),r:rnd(1.5,3.5),c:FUR[t],l:.6})}
+function spark(x,y,n=10){for(let i=0;i<n;i++){const a=rnd(6.283),v=rnd(40,170);bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd(1.5,3.5),c:'#ffd23b',l:.7,o:1})}}
+function take(c){
+ if(mode!='play'||!c.b)return; const b=c.b,x=b.x+c.x,y=b.y+c.y;
+ if(c.pow){fire(c,x,y);return}
+ if(!send(c,x,y)){shake=1;snd.no();c.hop=1;stillFor=0;return}
+ snd.tap();idle=stillFor=0;detach(c);crumbs(x,y,c.t);if(!tray.includes(null))everFull=true;tool();
+}
+// run a called kuker to its house, from wherever it is
+function run(c,delay=0,from){const m=wantBy(c.t);if(!m||!c.b)return false;const x=from?from.x:c.b.x+c.x,y=from?from.y:Math.max(fieldTop-30,c.b.y+c.y);m.n++;detach(c);launch(c,x,y,m,null,delay,!!from);crumbs(x,y,c.t,3);return true}
+function fetch3(n,from){let k=0;while(k<n){const L=inField().filter(c=>!c.pow&&wantBy(c.t));if(!L.length)break;L.sort((a,b)=>from?visible(a)-visible(b):visible(b)-visible(a));run(L[0],k++*T.gap+(from?.12:0),from)}return k}
+function recast(m,t){m.t=t;m.a=0;recall()}
+// a glowing bell never costs a seat: if no house calls the kuker, it stays in its bubble
+function fire(c,x,y){
+ const t=c.t,k=KIND[t],empty=()=>mugs.filter(m=>m.st=='on'&&m.n==0);
+ if(k=='sun'){
+  const m=wantBy(t)||mugs.filter(m=>m.st=='on'&&m.n<3).sort((a,b)=>b.n-a.n)[0]; if(!m){snd.no();return}
+  // the sun takes another kuker's place, so one of those puts on a sun mask and the count still adds up
+  if(m.t!=t){const X=m.t,v=inField().filter(o=>o.t==X).sort((a,b)=>visible(a)-visible(b))[0]||tray.find(o=>o&&o.t==X);if(!v){snd.no();return}v.t=t;v.pow=false;if(v.b&&visible(v))spark(v.b.x+v.x,v.b.y+v.y)}
+  m.n++;detach(c);launch(c,x,y,m);recall();
+ }
+ c.pow=false;
+ if(k=='bull'){
+  const g0=bubbles.filter(b=>b!==c.b&&!b.dead&&b.y>fieldTop).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
+  if(g0){fx.push({t:0,x0:x,y0:y,b:g0,k:t});const m=wantBy(t);if(m){m.n++;detach(c);launch(c,g0.x,g0.y,m,null,T.charge,true)}else c.away=T.charge*2}
+ }
+ if(k=='bird'){const i=tray.findIndex(o=>o&&o.land);if(i>=0){const o=tray[i];tray[i]=null;o.land=false;spark(slotX(i),slotY());bubbles.push(mkBubble([o],rnd(70,320),fieldTop-30))}else fetch3(1)}
+ if(k=='wolf'){if(!wantBy(t)){const m=empty().find(m=>tally(m).left[t]>=3);if(m)recast(m,t)}
+  const L=[c,...inField().filter(o=>o!==c&&o.t==t&&visible(o)).sort((a,b)=>!!a.pow-!!b.pow)];let n=0;for(const o of L)if(run(o,n*T.gap))n++;if(!n)fetch3(2)}
+ if(k=='ram'){
+  for(const b of bubbles)if(b.y>fieldTop-60){b.py=b.y+rnd(4,8);b.px=b.x+rnd(-6,6);b.wob=1}
+  const U=inField().filter(o=>!visible(o)&&wantBy(o.t)).slice(0,4),V=shuffle(inField().filter(o=>o!==c&&visible(o)&&!o.pow&&!wantBy(o.t)));
+  U.forEach((u,i)=>{const v=V[i];if(!v)return;[u.t,v.t]=[v.t,u.t];[u.pow,v.pow]=[v.pow,u.pow];spark(v.b.x+v.x,v.b.y+v.y,7)});if(!U.length)fetch3(2)}
+ if(k=='goat'){let ok=false;for(const m of empty()){const{left,seen}=tally(m),o=[...left.keys()].filter(q=>left[q]>=3&&q!=m.t&&!mugs.some(z=>z!==m&&z.t==q)&&seen[q]>seen[m.t]).sort((a,b)=>seen[b]-seen[a])[0];if(o!==undefined){recast(m,o);spark(mugX(m.i),S.mugY+50,16);ok=true;break}}if(!ok)fetch3(2)}
+ if(k=='hat')fetch3(2,{x,y:y-26});
+ if(k=='stag'){helps=Math.min(3,helps+1);$('tool').classList.remove('call')}
+ if(c.b&&wantBy(t))run(c);
+ snd.power(t);rings.push({x,y,r:24,t:0,g:1});spark(x,y,14);floats.push({x:Math.min(S.W-60,Math.max(60,x)),y:y-34,t:0,s:W.names[t]+'!'});if(k=='bull'||k=='ram')quake=.5;
+ c.hop=1;idle=stillFor=0;tool();
+}
+function burst(b){if(b.dead)return;let n=0;for(const o of [...b.cs]){if(!o.pow&&run(o,n*T.gap)){n++;continue}
+  const X=b.x+o.x,Y=b.y+o.y,d=Math.hypot(o.x,o.y)||1;b.cs.splice(b.cs.indexOf(o),1);const q=mkBubble([o],X,Y);q.px=X-o.x/d*3;q.py=Y-o.y/d*3+1;bubbles.push(q)}
+ b.dead=time;quake=.6}
+function tool(){const n=tray.filter(Boolean).length;$('tool').disabled=!helps||!n||mode!='play';$('tool').textContent=helps?W.tool+(helps>1?' ×'+helps:''):W.used}
+function emptyTray(){ if(!helps||mode!='play')return; const cs=tray.filter(c=>c&&c.land);if(!cs.length)return; helps--;helped=true;tray=tray.map(c=>c&&!c.land?c:null);
+ const b=mkBubble(cs,S.W/2,fieldTop-40);bubbles.push(b);snd.pop();$('tool').classList.remove('call');idle=stillFor=0;tool()}
+
+// ---- physics: bubbles are soft circles, cookies are circles inside them ----
+function physics(dt){
+ const G=780*dt*dt;
+ for(const b of bubbles){ const vx=(b.x-b.px)*.985,vy=(b.y-b.py)*.992; b.px=b.x;b.py=b.y; b.x+=vx;b.y+=Math.min(vy+G,11); b.ax=vx;b.ay=vy; const tr=b.cs.length?RAD[b.cs.length]:b.r; b.r+=(tr-b.r)*Math.min(1,dt*5) }
+ for(let it=0;it<5;it++){
+  for(let i=0;i<bubbles.length;i++){const a=bubbles[i];if(a.dead)continue; for(let j=i+1;j<bubbles.length;j++){const b=bubbles[j];if(b.dead)continue;let dx=b.x-a.x,dy=b.y-a.y,R=a.r+b.r;if(Math.abs(dy)>R)continue;const d=Math.hypot(dx,dy)||1;if(d<R){const p=(R-d)/2*.8/d;dx*=p;dy*=p;a.x-=dx;a.y-=dy;b.x+=dx;b.y+=dy}}}
+  for(const b of bubbles){if(b.x<b.r+2)b.x=b.r+2;if(b.x>S.W-b.r-2)b.x=S.W-b.r-2;if(b.y>floor-b.r)b.y=floor-b.r}
+ }
+ for(const b of bubbles){ const dvx=(b.x-b.px)-(b.ox||0),dvy=(b.y-b.py)-(b.oy||0);b.ox=b.x-b.px;b.oy=b.y-b.py; const R=b.r-S.cookie+1;
+  for(const c of b.cs){const vx=(c.x-c.px)*.96,vy=(c.y-c.py)*.96;c.px=c.x;c.py=c.y;c.x+=vx-dvx*.5;c.y+=vy-dvy*.5+240*dt*dt;c.a+=((c.x-c.px)*.05-c.a*4*dt)}
+  for(let it=0;it<4;it++){ for(let i=0;i<b.cs.length;i++){const a=b.cs[i];for(let j=i+1;j<b.cs.length;j++){const c=b.cs[j];const dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy)||1,m=S.cookie*2;if(d<m){const p=(m-d)/2/d;a.x-=dx*p;a.y-=dy*p;c.x+=dx*p;c.y+=dy*p}}
+   const d=Math.hypot(a.x,a.y);if(d>R){a.x*=R/d;a.y*=R/d}} } }
+}
+let acc=0;
+function step(dt){
+ time+=dt;acc=Math.min(acc+dt,.1);while(acc>=1/120){if(mode!='start')physics(1/120);acc-=1/120}
+ for(const b of bubbles)b.wob=Math.max(0,b.wob-dt*2.2);
+ bubbles=bubbles.filter(b=>{if(b.dead&&time-b.dead>.09){snd.pop();rings.push({x:b.x,y:b.y,r:b.r,t:0});for(let i=0;i<12;i++){const a=i/12*6.283;bits.push({x:b.x+Math.cos(a)*b.r,y:b.y+Math.sin(a)*b.r,vx:Math.cos(a)*rnd(40,130),vy:Math.sin(a)*rnd(40,130),r:rnd(2,4.5),c:'#dff3ff',l:.5,o:1})}return false}return true});
+ shake=Math.max(0,shake-dt*2.6);trayPulse=Math.max(0,trayPulse-dt*4);
+ for(const c of [...inField(),...tray])if(c){c.blink-=dt;if(c.blink<-.14)c.blink=rnd(2,7);c.hop=Math.max(0,c.hop-dt*2.4);if(c.away)c.away=Math.max(0,c.away-dt)}
+ quake=Math.max(0,quake-dt*1.8);for(const f of floats)f.t+=dt/1.1;floats=floats.filter(f=>f.t<1);
+ for(const f of fx){f.t+=dt/T.charge;if(f.t>=1)burst(f.b)}fx=fx.filter(f=>f.t<1);
+ for(const f of fly){f.t+=dt/T.fly;if(f.t>=1){f.end=1;if(f.m){f.m.inn.push(f.c);f.m.sq=1;done++;snd.plop(combo++%9);const x=mugX(f.m.i)+(f.c.si-1)*27,y=S.shelfY+4;for(let i=0;i<9;i++)bits.push({x:x+rnd(-14,14),y,vx:rnd(-85,85),vy:rnd(-150,-40),r:rnd(1.6,4),c:'#f4f8ff',l:.6});if(f.m.inn.length==3){f.m.st='cheer';f.m.a=0;saved++;snd.full()}}else{f.c.land=true;trayPulse=1;combo=0;snd.tray();const m=wantBy(f.c.t);if(m)recall()}tool()}}
+ fly=fly.filter(f=>!f.end);
+ for(const m of mugs){m.a+=dt;m.sq=Math.max(0,m.sq-dt*3.2);
+  if(m.st=='cheer'){const p=m.a/T.cheer;if(p<.8&&Math.random()<dt*14)rings.push({x:mugX(m.i)+rnd(-34,34),y:S.mugY+78,r:rnd(7,13),t:0,g:1})}
+  if(m.st=='cheer'&&m.a>T.cheer){m.st='go';m.a=0}
+  else if(m.st=='go'&&m.a>T.leave){order(m);recall()} }
+ for(const p of bits){p.l-=dt;p.vy+=(p.o?60:520)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.spin)p.a+=p.spin*dt} bits=bits.filter(p=>p.l>0&&p.y<H+20);
+ for(const r of rings)r.t+=dt/T.pop;rings=rings.filter(r=>r.t<1);
+ if(mode=='play'){ idle+=dt;
+  if(idle>T.hint){idle=T.hint-1.6;const c=inField().filter(c=>visible(c)&&(wantBy(c.t)||c.pow))[0];if(c)c.hop=1}
+  const busy=fly.length||fx.length||mugs.some(m=>m.st=='cheer'||m.st=='go'||(m.st=='on'&&m.a<T.arrive))||bubbles.some(b=>Math.abs(b.y-b.py)>.12);
+  stillFor=busy?0:stillFor+dt;
+  if(done==total&&!fly.length&&mugs.every(m=>m.st=='none'))finish(true);
+  else if(stillFor>T.calm&&!tray.includes(null)&&!inField().some(c=>visible(c)&&(c.pow||wantBy(c.t)))){ if(helps)$('tool').classList.add('call');else finish(false) }
+  else if(tray.includes(null))$('tool').classList.remove('call');
+ } else if(mode=='win'&&!calmMotion){endT+=dt;if(Math.random()<dt*22)bits.push({x:rnd(S.W),y:-10,vx:rnd(-20,20),vy:rnd(40,120),r:5,c:['#e5303f','#ffd84a','#38d6b8','#fffaf0'][rnd(4)|0],l:5,o:1,spin:rnd(-6,6),a:rnd(6)})}
+ else endT+=dt;
+}
+function recall(){for(let i=0;i<5;i++){const c=tray[i];if(c&&c.land){const m=wantBy(c.t);if(m){tray[i]=null;m.n++;launch(c,slotX(i),slotY(),m)}}}tool()}
+function finish(win){mode=win?'win':'lose';endT=0;stars=win?3-(helped?1:0)-(everFull?1:0):0;$('tool').hidden=$('info').hidden=true;$('end').hidden=false;
+ $('et').textContent=win?W.win[stars]:W.lose;
+ $('ep').textContent=win?(stars==3?W.perfect:W.tip(helped)):W.lost(saved,total/3);
+ $('eb').textContent=win?W.next:W.again;if(win){store.set('level',level+1);snd.win()}else snd.lose();$('eb').focus({preventScroll:true})}
+
+// ---- drawing ----
+const CELL=256;
+function spr(t,f,x,y,s,a=0,sx=1,sy=1){g.save();g.translate(x,y);if(a)g.rotate(a);g.scale(sx,sy);g.drawImage(img.kukers,t*CELL,FACE[f]*CELL,CELL,CELL,-s/2,-s/2,s,s);g.restore()}
+const look=c=>c.hop>0?'happy':c.blink<0?'blink':'open';
+function houseDraw(m){
+ const x=mugX(m.i),w=S.mugW,h=w*384/360,y=S.mugY,sp=(X,Y,s,a,al=1)=>{g.save();g.globalAlpha=al;g.translate(X,Y);g.rotate(a);g.drawImage(img.spirit,-s/2,-s/2,s,s);g.restore()};
+ // the bad spirit sits on the roof until three kukers ring it out
+ if(m.st=='on'){const p=Math.min(1,Math.max(0,m.a/T.arrive)),n=m.inn.length;sp(x-12+(1-p)*60+Math.sin(time*(n?26:0))*n*.9,y+8-(1-back(p))*90+Math.sin(time*2.2+m.i*2)*2.5,46,Math.sin(time*1.6+m.i)*.12)}
+ const q=Math.sin(m.sq*9)*m.sq*.05+(m.st=='cheer'?Math.sin(m.a*40)*.012:0);
+ g.save();g.translate(x,y+h);g.scale(1+q,1-q);g.drawImage(img.houses,m.i%4*img.houses.width/4,0,img.houses.width/4,img.houses.height,-w/2,-h,w,h);
+ const bx=0,by=-h+MED*h;
+ if(m.t>=0){const p=m.st=='on'?Math.min(1,Math.max(0,m.a/T.arrive)):m.st=='go'?1-m.a/T.leave:1;g.save();g.translate(bx,by);g.scale(Math.max(.01,Math.min(1,p*1.2)),1);spr(m.t,'open',0,-1,57);g.restore()}
+ else{g.strokeStyle='#2fa866';g.lineWidth=6;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(-9,by);g.lineTo(-2,by+7);g.lineTo(10,by-8);g.stroke()}
+ g.restore();
+}
+function houseFront(m){
+ const x=mugX(m.i);
+ for(const c of m.inn){let yy=S.shelfY-5,al=1,a=0;if(m.st=='cheer'){yy-=Math.abs(Math.sin(m.a*13+c.si*1.1))*13;a=Math.sin(m.a*26+c.si)*.16} if(m.st=='go'){al=1-m.a/T.leave;yy-=m.a/T.leave*30} g.globalAlpha=Math.max(0,al);spr(c.t,m.st=='cheer'?'happy':(time+c.si*1.7)%5<.15?'blink':'open',x+(c.si-1)*27,yy,47,a);g.globalAlpha=1}
+ if(m.st=='cheer'){const p=m.a/T.cheer,e=p*p;g.save();g.globalAlpha=1-e*e;g.translate(x-12+Math.sin(p*14)*14,S.mugY+8-e*70);g.rotate(p*9);const s=46*(1-p*.45);g.drawImage(img.spirit,-s/2,-s/2,s,s);g.restore()}
+ if(m.t>=0)for(let i=0;i<3;i++){g.fillStyle=i<m.inn.length?'#e5303f':'#9aa9d8';g.beginPath();g.arc(x+(i-1)*13,S.shelfY+18,3.8,0,6.3);g.fill()}
+}
+const MED=.585;
+const flakes=calmMotion?[]:Array.from({length:34},()=>({x:rnd(390),y:rnd(900),r:rnd(.8,2.4),v:rnd(14,40)}));
+function draw(){
+ g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,S.W,H); if(ready<7)return; g.fillStyle='#ffffffb0';for(const f of flakes){g.beginPath();g.arc((f.x+Math.sin(time*.6+f.y)*10+390)%390,(f.y+time*f.v)%(H+10),f.r,0,6.3);g.fill()}
+ if(mode=='play'||mode=='lose'){
+ if(quake&&!calmMotion)g.translate(Math.sin(time*70)*quake*6,Math.cos(time*57)*quake*5);
+ g.save();g.beginPath();g.rect(0,fieldTop-22,S.W,H);g.clip();
+ for(const b of bubbles){ if(b.y+b.r<fieldTop-25)continue;
+  const w=Math.sin(time*22)*b.wob*.05+Math.sin(time*1.7+b.ph)*.008;
+  for(const c of b.cs){const hy=Math.abs(Math.sin(c.hop*6.283))*9;if(c.away)continue;if(c.pow){const X=b.x+c.x,Y=b.y+c.y,R=39+Math.sin(time*5+b.ph)*4,h=g.createRadialGradient(X,Y,8,X,Y,R);h.addColorStop(0,'#fff0a0');h.addColorStop(.6,'#ffcf2bcc');h.addColorStop(1,'#ffb41e00');g.fillStyle=h;g.beginPath();g.arc(X,Y,R,0,6.3);g.fill();g.strokeStyle='#fff6c8';g.lineWidth=2.5;g.beginPath();g.arc(X,Y,31+Math.sin(time*5+b.ph)*2,0,6.3);g.stroke()}
+   spr(c.t,look(c),b.x+c.x,b.y+c.y-hy-4,S.sprite,c.a);
+   if(sel===c&&document.activeElement===cv){g.strokeStyle='#ffd84a';g.lineWidth=3;g.beginPath();g.arc(b.x+c.x,b.y+c.y,31,0,6.3);g.stroke()}}
+  g.save();g.translate(b.x,b.y);g.scale(1+w,1-w);const r=b.r*1.02;g.drawImage(img.bubble,-r,-r,2*r,2*r);g.restore();
+ }
+ g.restore();
+ for(const b of bubbles)if(b.y+b.r>fieldTop)for(const c of b.cs)if(c.pow&&visible(c)){g.save();g.translate(b.x+c.x+19,b.y+c.y+5);g.rotate(Math.sin(time*9+b.ph)*.3);g.drawImage(img.bell,-17,-6,34,34);g.restore()}
+ for(const r of rings){g.globalAlpha=1-r.t;g.strokeStyle=r.g?'#ffd23b':'#eafaff';g.lineWidth=3*(1-r.t);g.beginPath();g.arc(r.x,r.y,r.r*(1+ease(r.t)*(r.g?1.4:.18)),0,6.3);g.stroke()}g.globalAlpha=1;
+ // header
+ g.fillStyle='#fffaf0';g.font='900 19px Dough,ui-rounded,sans-serif';g.textBaseline='middle';g.textAlign='left';g.shadowColor='#22305f';g.shadowBlur=3;g.fillText(W.level+' '+level,14,25);g.shadowBlur=0;
+ const bx=104,bw=S.W-104-104;g.fillStyle='#22305f88';rr(bx,16,bw,18,9);g.fillStyle='#e5303f';if(done)rr(bx,16,Math.max(18,bw*done/total),18,9);g.fillStyle='#fffaf0';g.font='900 13px Dough,ui-rounded,sans-serif';g.textAlign='center';g.fillText(done+' / '+total,bx+bw/2,25.5);
+ mugs.forEach(houseDraw);
+ g.drawImage(img.ledge,-6,S.shelfY-8,S.W+12,(S.W+12)*100/1080);
+ mugs.forEach(houseFront);
+ // tray
+ g.save();g.translate(S.W/2+Math.sin(shake*30)*shake*7,S.trayY+Math.sin(trayPulse*3.14)*2);const tw=S.trayW;g.drawImage(img.bench,-tw/2,0,tw,tw/4);
+ const full=!tray.includes(null);if(full&&mode=='play'){g.globalAlpha=.35+.3*Math.sin(time*6);g.strokeStyle='#e5303f';g.lineWidth=4;g.beginPath();g.roundRect(-tw/2+2,1,tw-4,tw/4-3,8);g.stroke();g.globalAlpha=1}
+ tray.forEach((c,i)=>{if(c&&c.land)spr(c.t,look(c),slotX(i)-S.W/2,slotY()-S.trayY-3,70,full?Math.sin(time*18+i)*.05:0)});g.restore();
+ for(const f of fx){const e=f.t*f.t;spr(f.k,'happy',f.x0+(f.b.x-f.x0)*e,f.y0+(f.b.y-f.y0)*e,88+e*14,Math.sin(f.t*20)*.15)}
+ for(const f of fly){if(f.t<0&&f.quiet)continue;const x1=f.m?mugX(f.m.i)+(f.c.si-1)*27:slotX(f.slot),y1=f.m?S.shelfY-5:slotY(),t=Math.max(0,f.t),e=t*t*(3-2*t),peak=Math.min(f.y0,y1)-(f.m?46:20),x=f.x0+(x1-f.x0)*e,cy=2*peak-(f.y0+y1)/2;
+  const y=(1-e)*(1-e)*f.y0+2*e*(1-e)*Math.max(cy,-40)+e*e*y1;const sc=1+Math.sin(e*3.14)*.3-(f.m?e*.4:e*.1);spr(f.c.t,'happy',x,Math.max(y,24),S.sprite*sc,f.a+Math.sign(x1-f.x0||1)*e*6.283)}
+ }
+ g.textAlign='center';g.font='900 25px Dough,ui-rounded,sans-serif';g.lineJoin='round';for(const f of floats){g.globalAlpha=Math.min(1,(1-f.t)*3);const y=f.y-ease(f.t)*34;g.strokeStyle='#22305f';g.lineWidth=6;g.strokeText(f.s,f.x,y);g.fillStyle='#ffd23b';g.fillText(f.s,f.x,y)}g.globalAlpha=1;
+ for(const p of bits){g.globalAlpha=Math.min(1,p.l*3);g.fillStyle=p.c;if(p.spin){g.save();g.translate(p.x,p.y);g.rotate(p.a);rr(-6,-2.2,12,4.4,2.2);g.restore()}else{g.beginPath();g.arc(p.x,p.y,p.r,0,6.3);g.fill()}}g.globalAlpha=1;
+ if(mode=='win'){const y=H*.27;for(let i=0;i<8;i++){const p=Math.min(1,Math.max(0,(endT-.7-i*.06)/.4));if(p)spr(i,'happy',S.W/2+(i-3.5)*46,H*.46+(i%2)*28-Math.abs(Math.sin(endT*4+i*.9))*22*p,82*back(p))}
+  for(let i=0;i<3;i++){const p=Math.min(1,Math.max(0,(endT-.25-i*.22)/.35));if(!p)continue;const s=(i==1?150:112)*back(p),X=S.W/2+(i-1)*118,Y=y-(i==1?24:0)-Math.abs(Math.sin(endT*2.6+i))*(i<stars?9:0);
+   if(i>=stars){g.save();g.filter='grayscale(1) brightness(.55)';g.globalAlpha=.75;g.translate(X,Y);g.drawImage(img.bell,-s*.46,-s*.46,s*.92,s*.92);g.restore()}else{g.save();g.translate(X,Y-s*.4);g.rotate(Math.sin(endT*7+i*1.3)*.22);g.drawImage(img.bell,-s/2,-s*.1,s,s);g.restore()}}}
+}
+function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function size(){const iw=innerWidth,ih=innerHeight,w=Math.min(iw,ih*390/690);stage.style.width=w+'px';stage.style.height=ih+'px';const d=Math.min(devicePixelRatio||1,2.5);cv.width=w*d;cv.height=ih*d;k=w*d/S.W;H=ih*S.W/w;floor=H-60*Math.max(1,S.W/w);fieldTop=S.trayY+S.trayW/4-4}
+addEventListener('resize',size);size();
+
+// ---- input ----
+function pick(x,y){let best=null,bd=37;for(const c of inField()){if(!visible(c))continue;const d=Math.hypot(c.b.x+c.x-x,c.b.y+c.y-y);if(d<bd){bd=d;best=c}}return best}
+cv.addEventListener('pointerdown',e=>{wake();const r=cv.getBoundingClientRect(),q=S.W/r.width,x=(e.clientX-r.left)*q,y=(e.clientY-r.top)*q;if(y<fieldTop)return;const c=pick(x,y);sel=null;if(c)take(c);else{const b=bubbles.find(b=>Math.hypot(b.x-x,b.y-y)<b.r);if(b)b.wob=.7}});
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];const L=inField().filter(visible);if(!L.length)return;
+ if(d){e.preventDefault();if(!sel||!sel.b){sel=L[0];return}const X=sel.b.x+sel.x,Y=sel.b.y+sel.y;let b=null,bs=1e9;for(const c of L){if(c===sel)continue;const dx=c.b.x+c.x-X,dy=c.b.y+c.y-Y,al=dx*d[0]+dy*d[1];if(al<8)continue;const s=al+Math.abs(dx*d[1]+dy*d[0])*2;if(s<bs){bs=s;b=c}}if(b)sel=b}
+ else if((e.key=='Enter'||e.key==' ')&&sel){e.preventDefault();wake();const X=sel.b.x+sel.x,Y=sel.b.y+sel.y;take(sel);sel=inField().filter(visible).sort((a,b)=>Math.hypot(a.b.x+a.x-X,a.b.y+a.y-Y)-Math.hypot(b.b.x+b.x-X,b.b.y+b.y-Y))[0]||null}});
+$('tool').hidden=$('again').hidden=true;$('info').onclick=()=>{wake();cards()};$('pb').onclick=()=>{wake();paused=false;$('pow').hidden=true;cv.focus({preventScroll:true})};
+$('play').onclick=()=>{wake();begin(level);cv.focus({preventScroll:true})};
+words();$('lang').onclick=()=>{lang=lang=='en'?'bg':'en';store.set('lang',lang);words()};
+$('eb').onclick=()=>{wake();begin(mode=='win'?level+1:level);cv.focus({preventScroll:true})};
+$('tool').onclick=()=>{wake();emptyTray()};
+$('again').onclick=()=>{wake();begin(level)};
+const sb=()=>{$('snd').classList.toggle('off',muted);$('snd').setAttribute('aria-pressed',!muted)};sb();
+$('snd').onclick=()=>{wake();muted=!muted;store.set('muted',muted);if(master)master.gain.value=muted?0:.5;sb()};
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+let last=0,live=true;function loop(t){if(!live)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused)step(dt);draw();tuneTick();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+// for automated play-testing
+window.game={stop(){live=false},step,draw,begin,take,emptyTray,get s(){return{mode,done,total,tray,mugs,fly,stars,usedTool:!helps,helps,everFull,paused,pows:inField().filter(c=>c.pow&&visible(c)),count(){const n=Array(8).fill(0);for(const c of[...inField(),...tray,...fly.filter(f=>f.m).map(f=>f.c)])if(c)n[c.t]++;for(const m of mugs)if(m.st=='on')for(const c of m.inn)n[c.t]++;return n},bubbles,vis:inField().filter(visible),want:t=>!!wantBy(t),ready}}};
+}
+</script>
+</body>
+</html>
