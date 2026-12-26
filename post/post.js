@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1));
-let en=params.get('lang')==='en',gift=hash.has('card'),id=Math.max(0,Math.min(12,Number(hash.get('card'))|0)),opened=false,drag=false,prev,base;
+let en=params.get('lang')==='en',gift=hash.has('card'),id=Math.max(0,Math.min(15,Number(hash.get('card'))|0)),opened=false,drag=false,prev,base;
 const t=(bg,eng)=>en?eng:bg;
 const cards=[
 ['moustache','#fcd78e','Пратка с мустаци|Moustache mail','Имаш пратка!|Special delivery!','Отвори подаръка|Unwrap the gift','Поръча си късмет и ето ме.|You ordered good luck. Here I am.'],
@@ -32,13 +32,17 @@ const icons=[
 ];
 cards.push(['fluffy','#fffaf0','Магнитно привличане|Magnetic attraction','Какво ми направи?|What’s your secret?','Дръпни лентата наляво или докосни магнита|Pull the tab left or tap the magnet','Привличаш ме. И този път не са виновни чановете!|I’m drawn to you. And this time I can’t blame the bells!']);
 icons.push('<path d="M194 59H105A61 61 0 0 0 44 120" stroke="#cc2232" fill="none" stroke-width="40"/><path d="M44 120A61 61 0 0 0 105 181H194" stroke="#172c54" fill="none" stroke-width="40"/><path stroke="#999" stroke-width="40" d="M181 59h24M181 181h24"/>');
-const svg=n=>'<svg aria-hidden="true" viewBox="0 0 240 240">'+icons[n]+'</svg>';
+cards.push(
+['inspector','#faedd7','Кукерска глоба|Kuker fine','Кукерска глоба|Kuker fine','Нарушение: имен ден без почерпка.|Offence: celebrating a name day without treats.','Жалбата е отхвърлена! Черпиш двойно! Честит имен ден!|Appeal denied! Double the treats! Happy name day!'],
+['lucky','#faedd7','Кукерски късмет|Lucky ticket','Кукерски късмет|Lucky ticket','Изтрий и трите полета!|Scratch all three spots!','Любовта и късметът са за теб. Почерпката е за нас! Честит имен ден!|Love and luck for you. Treats for us! Happy name day!'],
+['express','#faedd7','Бърза поща|Express mail','Бърза поща|Express mail','Дръпни панделката!|Pull the ribbon!','Доставката е безплатна. Черпенето е задължително! Честит имен ден!|Delivery is free. Treats are compulsory! Happy name day!']);
+const svg=n=>n>=13?'':'<svg aria-hidden="true" viewBox="0 0 240 240">'+icons[n]+'</svg>';
 function labels(){
  document.documentElement.lang=en?'en':'bg';
  const strings={lang:t('EN','BG'),headline:t('Кукерска поща','Kuker Post'),intro:t('Избери картичка, напиши нещо свое и изпрати изненадата с линк.','Pick a card, add a personal note and send the surprise with a link.'),back:t('← Всички картички','← All cards'),who:t('За кого (по желание)','To (optional)'),what:t('Твоето послание','Your message'),by:t('Подпис (по желание)','From (optional)'),sample:t('Върни шегата','Restore joke'),preview:t('Преглед','Preview'),copy:t('Копирай линка','Copy link'),send:t('Сподели','Share'),again:t('Още веднъж','Open again'),make:t('Създай своя картичка ↗','Make your own card ↗'),notice:t('Всеки с линка може да прочете текста. Не включвай поверителна информация.','Anyone with the link can read the message. Keep sensitive details out.')};
  for(const [k,v] of Object.entries(strings))$(k).textContent=v;
  $('make').href='cards?lang='+(en?'en':'bg');
- if(!gift)$('grid').innerHTML=cards.map(([img,tint],n)=>'<button class="tile" data-n="'+n+'"><span class="print" style="--t:'+tint+';--r:'+(n%2?7:-6)+'deg"><img alt="" src="post/'+img+'.webp"><small>№ '+String(n+1).padStart(2,'0')+'</small>'+svg(n)+'</span><b>'+txt(n,2)+'</b></button>').join('');
+ if(!gift)$('grid').innerHTML=cards.map(([img,tint],n)=>'<button class="tile" data-n="'+n+'"><span class="print '+(n>=13?"special":"")+'" style="--t:'+tint+';--r:'+(n%2?7:-6)+'deg"><img alt="" src="post/'+img+'.webp"><small>№ '+String(n+1).padStart(2,'0')+'</small>'+svg(n)+'</span><b>'+txt(n,2)+'</b></button>').join('');
 }
 function fields(){return {r:$('recipient').value.trim(),m:$('note').value.trim()||txt(id,5),s:$('sender').value.trim()}}
 function reset(){
@@ -49,7 +53,7 @@ function reset(){
  $('letter').hidden=true;$('hint').hidden=false;$('hint').textContent=txt(id,4);$('stage').setAttribute('aria-label',txt(id,4));
  $('to').textContent=fields().r||'A02X  /  '+String(id+1).padStart(2,'0');
  $('body').textContent='';$('sign').textContent='';$('status').textContent='';$('fallback').hidden=true;$('count').textContent=$('note').value.length+' / 200';
- $('foil').hidden=id!==1;
+ $('foil').hidden=id!==1;$('stage').hidden=id>=13;$('day').hidden=id<13;$('day').replaceChildren();if(id>=13){dayCard();return}
  if(id===1){const c=$('foil').getContext('2d',{willReadFrequently:true});c.globalCompositeOperation='source-over';c.clearRect(0,0,360,360);c.save();c.scale(1.5,1.5);c.fillStyle='#d32b37';c.fill(new Path2D('M120 217C-88 65 73 -18 120 71C179 -20 317 83 120 217Z'));c.restore();base=area(c);c.globalCompositeOperation='destination-out';c.lineCap='round';c.lineWidth=66}
 }
 function select(n){
@@ -61,7 +65,7 @@ $('back').onclick=()=>{$('gallery').hidden=false;$('desk').hidden=true;document.
 $('lang').onclick=()=>{let auto=$('note').value===txt(id,5);en=!en;labels();if(auto&&!gift)$('note').value=txt(id,5);if(!$('desk').hidden)reset()};
 $('sample').onclick=()=>{$('note').value=txt(id,5);reset()};
 for(const k of ['recipient','note','sender'])$(k).oninput=reset;
-$('preview').onclick=()=>{reset();$('view').scrollIntoView({block:'center'});$('stage').focus({preventScroll:true})};
+$('preview').onclick=()=>{reset();$('view').scrollIntoView({block:'center'});(id>=13?$('day').querySelector('button'):$('stage')).focus({preventScroll:true})};
 const moves=['translateY(-140%) rotate(-32deg)','scale(1.45)','rotateY(-106deg)','translateY(-110%) rotate(20deg)','translateY(120%)','rotate(-65deg) translateX(100%)','rotateX(130deg)','rotate(200deg) scale(.05)','scale(.1)','scale(1.6)','rotate(-320deg) scale(.3)','rotate(400deg) translateX(120%)'];
 function reveal(){
  if(opened)return;opened=true;drag=false;let f=fields(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -84,4 +88,5 @@ async function copy(){let link=url();$('fallback').hidden=false;$('fallback').va
 $('copy').onclick=copy;$('send').onclick=async()=>{if(navigator.share)try{await navigator.share({title:$('headline').textContent,url:url()});return}catch(e){if(e.name==='AbortError')return}await copy()};
 labels();if(gift){$('recipient').value=(hash.get('r')||'').slice(0,32);$('sender').value=(hash.get('s')||'').slice(0,32);select(id)}else $('desk').hidden=true;
 window.addEventListener('hashchange',()=>location.reload())
-if(!gift&&params.get('template')==='13')select(12);
+if(!gift&&/^(1[0-6]|[1-9])$/.test(params.get('template')))select(+params.get('template')-1);
+

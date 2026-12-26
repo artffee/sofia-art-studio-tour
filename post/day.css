@@ -1,0 +1,54 @@
+.day{background:#f9ecd4!important;background-image:radial-gradient(#fff7df,#f6e5cb)!important;border:5px solid #f8ead2;outline:1px dashed #875735;outline-offset:-10px;padding:6% 3%!important}
+.day #hook{font:bold 8.3cqw/.98 Georgia;letter-spacing:-.05em;text-transform:uppercase;margin:4% 0 2%;color:#243758}
+.day.inspector #hook{color:#2c231e;border-block:2px solid #ab3b27;padding:2% 0}
+.day #to{font:bold 4.5cqw Georgia;color:#863329}
+.day #hint,.day #body{font:italic 5.5cqw/1.18 Georgia;padding:2% 4% 0}
+.day #body{color:#602015}.day #letter{animation:showmsg .5s both}
+.day.express{border-image:repeating-linear-gradient(130deg,#bf3027 0 13px,transparent 13px 26px,#26466d 26px 39px,transparent 39px 52px) 7;outline:0}
+.day.lucky{outline-color:#326b66}.day #again{margin-top:0}
+.frame{width:100%;position:relative;overflow:hidden;isolation:isolate;mask-image:linear-gradient(transparent,#000 4%,#000 95%,transparent);perspective:550px}
+.frame>img:first-child,.print.special img{width:100%;position:absolute;left:0;top:0;height:auto;transform:none;pointer-events:none}
+.frame>img:first-child{mix-blend-mode:multiply}.frame{mix-blend-mode:multiply}
+.inspector .frame{aspect-ratio:1.28}.inspector .frame>img:first-child{width:111%;left:-5.5%;top:-39%}
+.lucky .frame{aspect-ratio:1.51}.lucky .frame>img:first-child{width:112%;left:-6%;top:-40%}
+.express .frame{aspect-ratio:1.15}.express .frame>img:first-child{width:106%;left:-3%;top:-33%}
+.print.special img{width:114%;left:-7%;top:-24%}.print.special small{background:#fff5e0;padding:5px}
+.print.special{background:#faedd7}.tile:hover .special img{transform:scale(1.05)}
+.day button:focus-visible{outline:3px solid #12827e}
+.appeal{font:bold 9cqw Georgia;color:#b92723;border:1cqw double currentColor;border-radius:4px;padding:.4cqw 4cqw;transform:rotate(-4deg);margin:2% 0 4%;animation:stampPulse 1.8s infinite}
+.hit .appeal{animation:thump .55s both;color:#ab2018}
+.verdict{position:absolute;background:#fff2dbef;color:#ac231b;border:4px double;padding:2%;left:10%;width:80%;bottom:16%;font:bold 7cqw Georgia;box-shadow:0 6px 12px #44220044;animation:thump .42s .17s both;pointer-events:none}
+#day .hit .frame{animation:shake .38s .39s}
+.fields{display:flex;justify-content:space-evenly;gap:2%;padding:3%}
+.fields button{width:30%;aspect-ratio:1;position:relative;border-radius:50%;box-shadow:inset 0 0 0 2px #caa35b;display:grid;place-content:center;font:700 3.2cqw Georgia;color:#813322;touch-action:none}
+.fields strong{font:8cqw Georgia;color:#b2241b}.fields button:nth-child(2) strong{color:#387241}
+.fields canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.fields .won{animation:popprize .48s}
+.pull{width:90%;font:italic bold 5.6cqw Georgia;color:#ad2c1e;touch-action:none}
+.ribbon{position:absolute;top:31%;left:49%;width:39%;height:26%;touch-action:none;transform:translateX(var(--drag,0));background:transparent}
+.ribbon svg{width:100%;height:100%;filter:drop-shadow(0 3px 1px #46180060);animation:wiggleBow 1.25s infinite}
+.burst .ribbon{animation:flyBow .7s both;pointer-events:none}
+.mini{position:absolute;bottom:48%;left:63%;width:29%;visibility:hidden;filter:drop-shadow(2px 6px 3px #37150966);pointer-events:none}
+.burst .mini{visibility:visible;animation:leap .84s var(--lag) cubic-bezier(.16,.76,.35,1) both}
+.burst .mini img{width:100%;animation:dance .48s calc(.75s + var(--lag)) alternate 5 ease-in-out;transform-origin:50% 95%}
+.burst .pull{display:none}.paperbit{position:absolute;left:66%;top:41%;width:2.1%;height:4%;pointer-events:none}
+@keyframes stampPulse{50%{transform:rotate(-1deg) scale(1.04)}}
+@keyframes thump{0%{opacity:0;transform:scale(2.6) rotate(21deg)}55%{opacity:1;transform:scale(.92) rotate(-8deg)}100%{transform:rotate(-5deg)}}
+@keyframes shake{25%{transform:translateY(7px)}50%{transform:translateY(-5px)}75%{transform:translateY(2px)}}
+@keyframes showmsg{from{transform:translateY(15px);opacity:0}}
+@keyframes popprize{50%{transform:scale(1.15) rotate(9deg)}}
+@keyframes wiggleBow{50%{transform:rotate(7deg) scale(1.12)}}
+@keyframes flyBow{to{transform:translate(170%,-125%) rotate(140deg);opacity:0}}
+@keyframes leap{0%{transform:scale(.04);opacity:0}55%{transform:translate(var(--x),-90%) rotate(20deg);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--a))}}
+@keyframes dance{from{transform:rotate(-13deg)}to{transform:translateY(-16%) rotate(13deg)}}
+@media(prefers-reduced-motion:reduce){.day *{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+.inspector .frame:before,.lucky .frame:before{content:'✦';position:absolute;z-index:1;left:77%;top:33%;font-size:10cqw;color:#fff4af;filter:drop-shadow(0 0 3px #be7500);animation:glint 1.8s infinite}
+.inspector .frame:before{left:78%;top:36%;font-size:7cqw}
+.lucky .frame:before{left:59%;top:27%}
+.lucky .frame:after{content:'✧';position:absolute;left:69%;top:45%;color:white;font-size:7cqw;animation:glint 1.7s .58s infinite}
+@keyframes glint{0%,55%,100%{opacity:0;transform:scale(.3) rotate(0)}78%{opacity:1;transform:scale(1.3) rotate(85deg)}}
+.day .won strong{animation:winspin .75s both}
+@keyframes winspin{0%{transform:rotateY(-180deg)}70%{transform:rotateY(15deg) scale(1.2)}100%{transform:none}}
+.day #body{font-size:clamp(17px,5.5cqw,24px)}
+.day #to{text-transform:none}
+@media(prefers-reduced-motion:reduce){.day .frame:before,.day .frame:after,.day .won strong{animation:none}}
