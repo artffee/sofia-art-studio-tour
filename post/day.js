@@ -1,3 +1,30 @@
+const luckPools=[
+ [
+ ['♥','Любов','Love'],['☀','Радост','Joy'],['★','Слава','Fame'],['♫','Смях','Laughter'],['✿','Нежност','Tenderness'],['☮','Мир','Peace']
+ ],
+ [
+ ['☘','Късмет','Luck'],['♦','Богатство','Wealth'],['⚓','Море','Sea trips'],['⚡','Енергия','Energy'],['✈','Почивка','Travel'],['∞','Здраве','Health']
+ ],
+ [
+ ['×2','Черпиш!','Your treat!','Ти черпиш. Аз идвам с втори стомах!','Your treat! I’m bringing a spare stomach.'],
+ ['♪','Хоро','Dance','Ти водиш хорото. Аз ще дрънкам в такт!','You lead the dance. I’ll jingle along!'],
+ ['☕','Кафе','Coffee','От теб кафето, от мен клюките!','You bring the coffee. I’ll bring the gossip!'],
+ ['☺','Селфи','Selfie','Хайде за селфи! Само да си среша рогата.','Selfie time! Let me comb my horns first.'],
+ ['⅔','Торта','Cake','Две трети от тортата са за мен. На диета съм!','I’ll take just two thirds of the cake. I’m on a diet!'],
+ ['☾','Дрямка','Nap','Подремни си. Ще пазя тишина… с чановете.','Take a nap. I’ll keep quiet… with my bells on.']
+ ]
+];
+const luckBags=luckPools.map(()=>({left:[],last:-1}));
+function drawFortunes(){
+ return luckPools.map((pool,i)=>{
+  const bag=luckBags[i];
+  if(!bag.left.length)bag.left=pool.map((_,j)=>j);
+  const choices=bag.left.filter(j=>j!==bag.last);
+  bag.last=choices[Math.floor(Math.random()*choices.length)];
+  bag.left.splice(bag.left.indexOf(bag.last),1);
+  return pool[bag.last];
+ });
+}
 let sound;
 function clang(n=1){
  try{
@@ -20,9 +47,16 @@ function dayCard(){
  root.innerHTML='<div class="frame"><img draggable="false" alt="" src="post/'+kind+'.webp"></div>';
  const frame=root.firstChild;
  const add=(parent,tag,cls,label='')=>{let el=document.createElement(tag);el.className=cls;el.textContent=label;parent.append(el);return el};
- function finish(){
+ function finish(hand){
  if(opened)return;opened=true;$('letter').hidden=false;$('hint').hidden=true;
- let f=fields();$('body').textContent=f.m;$('sign').textContent=f.s?'— '+f.s:'';
+ let f=fields();
+ if(hand){
+ const [a,b,j]=hand,k=en?2:1;
+ const wish=t(a[1]+' и '+b[1].toLowerCase()+' за теб!',a[2]+' and '+b[2].toLowerCase()+' for you!');
+ add(root,'div','fortune',wish+' '+j[k+2]);
+ if('Любовта и късметът са за теб. Почерпката е за нас! Честит имен ден!|Love and luck for you. Treats for us! Happy name day!'.split('|').includes(f.m)||cards[id][5].split('|').includes(f.m))f.m=txt(id,5);
+ }
+ $('body').textContent=f.m;$('sign').textContent=f.s?'— '+f.s:'';
  }
  if(id===13){
  const b=add(root,'button','appeal',t('ОБЖАЛВАЙ','APPEAL'));
@@ -30,8 +64,10 @@ function dayCard(){
  frame.onclick=()=>b.click();frame.style.cursor='pointer';
  }else if(id===14){
  let left=3;const row=add(root,'div','fields');
- [t('Любов','Love'),t('Късмет','Luck'),t('Черпиш!','Your treat!')].forEach((word,i)=>{
- const b=add(row,'button','');b.setAttribute('aria-label',t('Изтрий поле ','Scratch spot ')+(i+1));add(b,'strong','',['♥','☘','×2'][i]);add(b,'span','',word);
+ const hand=drawFortunes();
+ hand.forEach(([symbol,bg,english],i)=>{
+ const word=t(bg,english);
+ const b=add(row,'button','');b.setAttribute('aria-label',t('Изтрий поле ','Scratch spot ')+(i+1));add(b,'strong','',symbol);add(b,'span','',word);
  const c=add(b,'canvas','');c.width=c.height=160;
  const ctx=c.getContext('2d',{willReadFrequently:true});const g=ctx.createLinearGradient(0,0,155,145);
  ['#77777a','#ecebed','#9e9da1','#fbfaf8','#89898a'].forEach((col,j)=>g.addColorStop(j/4,col));ctx.fillStyle=g;ctx.fillRect(0,0,160,160);
@@ -39,7 +75,7 @@ function dayCard(){
  ctx.fillStyle='#283751';ctx.font='italic bold 85px Georgia';ctx.textAlign='center';ctx.fillText('?',80,108);
  ctx.globalCompositeOperation='destination-out';ctx.lineWidth=57;ctx.lineCap='round';
  let prev,won=false;
- function win(){if(won)return;won=true;prev=null;c.hidden=true;b.classList.add('won');b.setAttribute('aria-label',word);clang(left===1?3:1);if(!--left)finish()}
+ function win(){if(won)return;won=true;prev=null;c.hidden=true;b.classList.add('won');b.setAttribute('aria-label',word);clang(left===1?3:1);if(!--left)finish(hand)}
  function rub(e){if(won)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*160/r.width,y=(e.clientY-r.top)*160/r.height;
  ctx.beginPath();ctx.moveTo(...(prev||[x,y]));ctx.lineTo(x+.1,y);ctx.stroke();prev=[x,y];
  let a=ctx.getImageData(0,0,160,160).data,k=0;for(let j=3;j<a.length;j+=16)if(!a[j])k++;if(k>1500)win()}

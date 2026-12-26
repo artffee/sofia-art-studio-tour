@@ -34,7 +34,7 @@ cards.push(['fluffy','#fffaf0','Магнитно привличане|Magnetic a
 icons.push('<path d="M194 59H105A61 61 0 0 0 44 120" stroke="#cc2232" fill="none" stroke-width="40"/><path d="M44 120A61 61 0 0 0 105 181H194" stroke="#172c54" fill="none" stroke-width="40"/><path stroke="#999" stroke-width="40" d="M181 59h24M181 181h24"/>');
 cards.push(
 ['inspector','#faedd7','Кукерска глоба|Kuker fine','Кукерска глоба|Kuker fine','Нарушение: имен ден без почерпка.|Offence: celebrating a name day without treats.','Жалбата е отхвърлена! Черпиш двойно! Честит имен ден!|Appeal denied! Double the treats! Happy name day!'],
-['lucky','#faedd7','Кукерски късмет|Lucky ticket','Кукерски късмет|Lucky ticket','Изтрий и трите полета!|Scratch all three spots!','Любовта и късметът са за теб. Почерпката е за нас! Честит имен ден!|Love and luck for you. Treats for us! Happy name day!'],
+['lucky','#faedd7','Кукерски късмет|Lucky ticket','Кукерски късмет|Lucky ticket','Изтрий и трите полета!|Scratch all three spots!','Честит имен ден!|Happy name day!'],
 ['express','#faedd7','Бърза поща|Express mail','Бърза поща|Express mail','Дръпни панделката!|Pull the ribbon!','Доставката е безплатна. Черпенето е задължително! Честит имен ден!|Delivery is free. Treats are compulsory! Happy name day!']);
 const svg=n=>n>=13?'':'<svg aria-hidden="true" viewBox="0 0 240 240">'+icons[n]+'</svg>';
 function labels(){
