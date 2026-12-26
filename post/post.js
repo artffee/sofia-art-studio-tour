@@ -65,7 +65,7 @@ $('preview').onclick=()=>{reset();$('view').scrollIntoView({block:'center'});$('
 const moves=['translateY(-140%) rotate(-32deg)','scale(1.45)','rotateY(-106deg)','translateY(-110%) rotate(20deg)','translateY(120%)','rotate(-65deg) translateX(100%)','rotateX(130deg)','rotate(200deg) scale(.05)','scale(.1)','scale(1.6)','rotate(-320deg) scale(.3)','rotate(400deg) translateX(120%)'];
 function reveal(){
  if(opened)return;opened=true;drag=false;let f=fields(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- $('paper').classList.add('open');$('foil').hidden=true;$('letter').hidden=false;$('hint').hidden=true;$('body').textContent=f.m;$('sign').textContent=f.s?'— '+f.s:'';$('stage').setAttribute('aria-label',t('Подскочи пак','Jump again'));
+ $('paper').classList.remove('rub');$('paper').classList.add('open');$('foil').hidden=true;$('letter').hidden=false;$('hint').hidden=true;$('body').textContent=f.m;$('sign').textContent=f.s?'— '+f.s:'';$('stage').setAttribute('aria-label',t('Подскочи пак','Jump again'));
  if(id===12){$('stage').setAttribute('aria-label',txt(id,4));if(!reduced)$('letter').animate([{opacity:0},{opacity:1}],{delay:680,duration:450,fill:'backwards'});return}
  if(reduced)return;
  const lid=$('cover');lid.style.transformOrigin=['50% 50%','50% 50%','15% 50%','50% 50%','50% 50%','50% 20%','50% 78%'][id]||'50% 50%';
