@@ -1395,7 +1395,8 @@ body::after{opacity:.025;animation:none}
 }
 
 html:lang(bg) span[lang=en],html:lang(en) span[lang=bg]{display:none!important}
-.hero .guardian{object-position:center 50%}
+.hero .guardian{object-position:center top}
+@media(max-width:720px){.hero .guardian{top:64px;height:clamp(345px,51svh,560px);mask-image:linear-gradient(#000 28%,transparent 94%)}}
 .artist__portrait .frame__img{object-position:center 32%;filter:grayscale(1)}
 .field select{color-scheme:dark;display:block;width:100%;min-width:0;background:#101115;color:#f4f3ef;border:1px solid #676869;font:inherit;padding:12px 8px;min-height:48px}
 .slot-note{max-width:56ch;margin:1.5rem auto;color:#d0d1d6;line-height:1.65}
