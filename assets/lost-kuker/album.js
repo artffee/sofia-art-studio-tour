@@ -7,7 +7,8 @@
     try { localStorage.setItem('ivosart-lang',root.lang); } catch {}
     document.querySelectorAll('.order').forEach((a,i)=>{
       const url=new URL(a.href);
-      url.searchParams.set('body',root.lang==='bg'?'Моля за размери, цена и доставка на принт № '+(i+1):'Please confirm sizes, price and delivery for print '+(i+1));
+      const body=root.lang==='bg'?'Искам да поръчам принт № '+(i+1)+' без рамка, 20 × 30 см · 30 €. Моля за цена на доставката до: ':'I would like to order print '+(i+1)+' unframed, 20 × 30 cm · €30. Please quote delivery to: ';
+      url.search='?subject='+encodeURIComponent('Lost Kuker '+String(i+1).padStart(2,'0'))+'&body='+encodeURIComponent(body);
       a.href=url.href;
     });
     document.querySelectorAll('.album nav a, .prints a:not(.order), [data-afterimage], [data-passage]').forEach(a => {
