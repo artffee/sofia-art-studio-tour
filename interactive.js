@@ -215,7 +215,7 @@
     const card = $('#mapCard'), thumb = $('#mapThumb');
     const STOPS = [
       { k: () => `${t('map.door')} I`, n: () => 'Art Gallery Captain Nemo', d: () => t('route.s1'), img: 'assets/photos/captain-nemo-staircase' },
-      { k: () => `${t('map.door')} II`, n: () => 'A02x Studio', d: () => t('route.s2'), img: null },
+      { k: () => `${t('map.door')} II`, n: () => 'A02X Studio', d: () => t('route.s2'), img: null },
       { k: () => `${t('map.door')} III`, n: () => t('route.s3t'), d: () => t('route.s3'), img: 'assets/photos/punto-cellist-shishman' },
       { k: () => t('finale.kicker'), n: () => t('map.finName'), d: () => t('finale.text'), img: null }
     ];
@@ -288,9 +288,14 @@
     const dateIn = $('#bkDate'), guestsOut = $('#bkGuests'), nameIn = $('#bkName'), noteIn = $('#bkNote');
     const preview = $('#bkPreview'), err = $('#bkErr'), waBtn = $('#bkWa'), mailBtn = $('#bkMail');
     let guests = 2;
-    const pad = n => String(n).padStart(2, '0');
-    const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
-    dateIn.min = today();
+    function loadOptions(){
+      const prev=dateIn.value||'next',bg=IVO.lang()==='bg';
+      dateIn.replaceChildren(new Option(bg?'Следваща свободна дата':'Next available date','next'),
+        new Option(bg?'Делничен ден':'Weekday','weekday'),new Option(bg?'Събота или неделя':'Weekend','weekend'));
+      dateIn.value=prev;
+    }
+    loadOptions();
+    document.addEventListener('langchange',loadOptions);
     const tier = () => TIERS[form.tier.value] || TIERS.walk;
     const requestedTour = new URLSearchParams(location.search).get('tour');
     if (requestedTour === 'night' || requestedTour === 'walk') form.tier.value = requestedTour;
@@ -301,18 +306,14 @@
     };
     form.addEventListener('click', rememberLanguage);
     form.addEventListener('change', rememberLanguage);
-    const fmtDate = v => {
-      if (!v) return t('bk.dateTbd');
-      const [y, m, d] = v.split('-').map(Number);
-      return new Date(y, m - 1, d).toLocaleDateString(IVO.lang() === 'bg' ? 'bg-BG' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    };
+    const fmtDate = () => dateIn.selectedOptions[0].textContent;
     const total = () => `${t('ax.total')} · ${guests} × €${tier().price} = €${guests * tier().price}`;
     const build = () => {
       const tr = tier(), tl = form.tlang.value === 'bg' ? t('bk.bg') : t('bk.en');
       const lines = [
         t('bk.msg.hello'), '', t('bk.msg.intro'),
         `• ${t('bk.msg.evening')}: ${tr.name} (€${tr.price} ${t('bk.msg.price')})`,
-        `• ${t('bk.msg.date')}: ${fmtDate(dateIn.value)}`,
+        `• ${t('bk.msg.date')}: ${fmtDate()}`,
         `• ${t('bk.msg.guests')}: ${guests}`,
         total(),
         `• ${t('bk.msg.lang')}: ${tl}`,
@@ -320,7 +321,7 @@
       ];
       if (noteIn.value.trim()) lines.push(`• ${t('bk.msg.note')}: ${noteIn.value.trim()}`);
       lines.push('', t('bk.msg.thanks'));
-      const subject = t('bk.msg.subject').replace('{tier}', tr.name).replace('{date}', dateIn.value || t('bk.dateTbd'));
+      const subject = t('bk.msg.subject').replace('{tier}', tr.name).replace('{date}', fmtDate());
       return { text: lines.join('\n'), subject };
     };
     const setGuests = n => {
@@ -352,7 +353,7 @@
     };
     const validate = () => {
       err.textContent = '';
-      if (!dateIn.value || dateIn.value < dateIn.min) { err.textContent = t('bk.errDate'); dateIn.focus(); return false; }
+      if (!dateIn.value) { err.textContent = t('bk.errDate'); dateIn.focus(); return false; }
       if (!nameIn.value.trim()) { err.textContent = t('bk.errName'); nameIn.focus(); return false; }
       return true;
     };

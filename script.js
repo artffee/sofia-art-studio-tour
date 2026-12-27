@@ -23,7 +23,7 @@ const I18N = {
     'candle.on': 'Candle mode. Move your finger or cursor to light the way.',
     'map.title': 'Illustrated route, not to scale', 'map.shishman': 'Shishman St.', 'map.fin': 'Wine & canvas',
     'map.note': 'Not to scale. Drawn with a brush, not a GPS. Tap a stop.', 'map.go': 'Take me there',
-    'map.s0aria': 'Door I: Art Gallery Captain Nemo', 'map.s1aria': 'Door II: A02x Studio', 'map.s2aria': 'Door III: Punto Art Bazaar, Shishman St.', 'map.s3aria': 'Finale: wine and your own canvas',
+    'map.s0aria': 'Door I: Art Gallery Captain Nemo', 'map.s1aria': 'Door II: A02X Studio', 'map.s2aria': 'Door III: Punto Art Bazaar, Shishman St.', 'map.s3aria': 'Finale: wine and your own canvas',
     'map.door': 'Door', 'map.finName': 'Wine & a fresh canvas',
     'studio.kicker': 'Mini paint studio', 'studio.title': 'Warm up before the real canvas',
     'studio.sub': 'Pick a colour, pick a brush, make a glorious mess. Then keep it.', 'studio.empty': 'Paint here',
@@ -36,10 +36,10 @@ const I18N = {
     'cello.aria': 'Play a cello note', 'cello.hint': 'Tap ♪ on the photo to hear the cellist.',
     'bk.kicker': 'Booking request', 'bk.evening': '1 · Choose your evening',
     'bk.walkMeta': '€40 per person · up to 8 guests · 2.5 hours', 'bk.nightMeta': '€75 per person · up to 6 guests · 3 hours',
-    'bk.date': '2 · Preferred date', 'bk.guests': '3 · Guests', 'bk.max': 'Up to {n} guests for this evening',
+    'bk.date': '2 · By appointment', 'bk.guests': '3 · Guests', 'bk.max': 'Up to {n} guests for this evening',
     'bk.less': 'One fewer guest', 'bk.more': 'One more guest',
     'bk.lang': '4 · Tour language', 'bk.en': 'English', 'bk.bg': 'Bulgarian',
-    'bk.name': '5 · Your name', 'bk.note': 'Note (optional)', 'bk.notePh': 'Birthday, couple, team event…',
+    'bk.name': '5 · Your name', 'bk.note': 'Note (optional)', 'bk.notePh': 'Preferred date, time or special occasion…',
     'bk.preview': 'Your message, ready to send',
     'bk.wa': 'Send via WhatsApp', 'bk.mail': 'Send via email', 'bk.copy': 'Copy message', 'bk.copied': 'Copied. Paste it wherever you like.',
     'bk.waTodo': 'WhatsApp · to be added', 'bk.mailTodo': 'Email · to be added',
@@ -226,7 +226,6 @@ const I18N = {
     'hero.title': 'Inside Sofia\u2019s <span>Hidden</span> Art Studios',
     'hero.sub': 'Join painter Ivaylo in Sofia. Step inside Captain Nemo Gallery, visit the art bazaar and paint a piece to take home.',
     'facts.hn': '2.5', 'facts.hours': 'hours', 'facts.doors': 'doors', 'facts.guests': 'guests', 'facts.from': 'from', 'facts.price': 'From €40', 'facts.tickets': 'per person', 'route.s3p': 'Our partner stop: Pepi Arbov\u2019s Punto Art Bazaar.', 'play.kicker': 'After you book', 'play.title': 'Play', 'play.sub': 'Games for the curious: an escape room, history trivia, a ticket quiz and fun facts.',
-    'studio.paint': 'Inside the studio', 'photo.portrait': 'Portrait coming soon',
     'route.kicker': 'The Route · 2.5 hours',
     'route.title': 'Three doors most visitors never open',
     'route.s1': 'A dark-luxury, Gothic Futurist gallery. See original works and hear the story behind the brand.',
@@ -256,14 +255,14 @@ const I18N = {
     'faq.q2': 'Will it be a crowd?', 'faq.a2': 'Never. Up to 8 guests on the Studio Walk and up to 6 on Captain Nemo Night.',
     'faq.q3': 'Do I need to speak Bulgarian?', 'faq.a3': 'Not at all. Tours run in English and Bulgarian, and every visit is led personally by Ivaylo.',
     'faq.q4': 'What\u2019s in the price?', 'faq.a4': 'Studio access, all art materials, wine and your own finished artwork. Captain Nemo Night adds the candlelit atmosphere, a longer painting session and a signed original small print to keep.',
-    'faq.q5': 'Where exactly do we go?', 'faq.a5': 'Three stops: Art Gallery Captain Nemo, the A02x Studio and Punto Art Bazaar on Shishman Street, ending with your own painting.',
+    'faq.q5': 'Where exactly do we go?', 'faq.a5': 'Three stops: Art Gallery Captain Nemo, the A02X Studio and Punto Art Bazaar on Shishman Street, ending with your own painting.',
     'faq.q6': 'Can I bring my whole team?', 'faq.a6': 'Yes. Private groups, couples and corporate team events are available on request. Write to us for private dates and group bookings.',
     'contact.kicker': 'Contact', 'contact.title': 'Ready to step inside?',
     'contact.sub': 'Book online, or write for private dates and group bookings.',
     'contact.subReq': 'Send a booking request below, or write for private dates and group bookings.',
     'contact.online': 'Book online', 'contact.write': 'Write for private dates',
     'ch.email': 'Email', 'ch.phone': 'Phone', 'ch.todo': 'to be added',
-    'foot.line': 'Art Gallery Captain Nemo · A02x Studio · Punto Art Bazaar · Sofia, Bulgaria',
+    'foot.line': 'Art Gallery Captain Nemo · A02X Studio · Punto Art Bazaar · Sofia, Bulgaria',
     'bar.from': 'From', 'bar.meta': '2.5 h · up to 8', 'bar.book': 'Book',
     'mail.subject': 'Sofia Studio Tour booking', 'mail.body': 'Hello Ivaylo,\n\nI would like to book: {tier}\nPreferred date(s):\nNumber of guests:\nLanguage (English / Bulgarian):\n\nThank you!',
     'mail.private': 'Private date / group booking',
@@ -274,7 +273,7 @@ const I18N = {
     'candle.on': 'Режим на свещи. Движете пръст или курсор, за да осветите пътя.',
     'map.title': 'Илюстриран маршрут, не е в мащаб', 'map.shishman': 'ул. „Шишман“', 'map.fin': 'Вино и платно',
     'map.note': 'Не е в мащаб. Рисувано с четка, не с GPS. Докоснете спирка.', 'map.go': 'Заведи ме там',
-    'map.s0aria': 'Врата I: Art Gallery Captain Nemo', 'map.s1aria': 'Врата II: A02x Studio', 'map.s2aria': 'Врата III: Punto Art Bazaar, ул. „Шишман“', 'map.s3aria': 'Финал: вино и вашето собствено платно',
+    'map.s0aria': 'Врата I: Art Gallery Captain Nemo', 'map.s1aria': 'Врата II: A02X Studio', 'map.s2aria': 'Врата III: Punto Art Bazaar, ул. „Шишман“', 'map.s3aria': 'Финал: вино и вашето собствено платно',
     'map.door': 'Врата', 'map.finName': 'Вино и ново платно',
     'studio.kicker': 'Мини ателие', 'studio.title': 'Загрейте преди истинското платно',
     'studio.sub': 'Изберете цвят, изберете четка и направете великолепна бъркотия. После я запазете.', 'studio.empty': 'Рисувайте тук',
@@ -287,10 +286,10 @@ const I18N = {
     'cello.aria': 'Изсвири нота на виолончело', 'cello.hint': 'Докоснете ♪ върху снимката, за да чуете челиста.',
     'bk.kicker': 'Заявка за резервация', 'bk.evening': '1 · Изберете вечерта',
     'bk.walkMeta': '€40 на човек · до 8 гости · 2,5 часа', 'bk.nightMeta': '€75 на човек · до 6 гости · 3 часа',
-    'bk.date': '2 · Желана дата', 'bk.guests': '3 · Брой гости', 'bk.max': 'До {n} гости за тази вечер',
+    'bk.date': '2 · С уговорка', 'bk.guests': '3 · Брой гости', 'bk.max': 'До {n} гости за тази вечер',
     'bk.less': 'Един гост по-малко', 'bk.more': 'Един гост повече',
     'bk.lang': '4 · Език на тура', 'bk.en': 'Английски', 'bk.bg': 'Български',
-    'bk.name': '5 · Вашето име', 'bk.note': 'Бележка (по желание)', 'bk.notePh': 'Рожден ден, двойка, фирмено събитие…',
+    'bk.name': '5 · Вашето име', 'bk.note': 'Бележка (по желание)', 'bk.notePh': 'Удобни дата и час, специален повод…',
     'bk.preview': 'Вашето съобщение, готово за изпращане',
     'bk.wa': 'Изпрати през WhatsApp', 'bk.mail': 'Изпрати по имейл', 'bk.copy': 'Копирай съобщението', 'bk.copied': 'Копирано. Поставете го където пожелаете.',
     'bk.waTodo': 'WhatsApp · предстои', 'bk.mailTodo': 'Имейл · предстои',
@@ -477,7 +476,6 @@ const I18N = {
     'hero.title': 'Скритите <span>арт</span> ателиета на София',
     'hero.sub': 'Разходете се с художника Ивайло из София. Влезте в галерия „Капитан Немо“, посетете арт базара и нарисувайте своя картина за спомен.',
     'facts.hn': '2,5', 'facts.hours': 'часа', 'facts.doors': 'врати', 'facts.guests': 'гости', 'facts.from': 'от', 'facts.price': 'От €40', 'facts.tickets': 'на човек', 'route.s3p': 'Нашата партньорска спирка: Punto Art Bazaar на Пепи Арбов.', 'play.kicker': 'След резервацията', 'play.title': 'Игри', 'play.sub': 'Игри за любопитните: ескейп стая, исторически въпроси, тест за билет и любопитни факти.',
-    'studio.paint': 'В ателието', 'photo.portrait': 'Портретът предстои',
     'route.kicker': 'Маршрутът · 2,5 часа',
     'route.title': 'Три врати, които повечето посетители никога не отварят',
     'route.s1': 'Тъмна и луксозна галерия в стил готически футуризъм. Разгледайте оригинални творби и чуйте историята зад марката.',
@@ -507,14 +505,14 @@ const I18N = {
     'faq.q2': 'Ще има ли тълпа?', 'faq.a2': 'Никога. До 8 гости за Studio Walk и до 6 за Captain Nemo Night.',
     'faq.q3': 'Трябва ли да говоря български?', 'faq.a3': 'Изобщо не. Турът се води на английски и на български, а всяко посещение се води лично от Ивайло.',
     'faq.q4': 'Какво включва цената?', 'faq.a4': 'Достъп до ателието, всички художествени материали, вино и вашата завършена творба. Captain Nemo Night добавя атмосфера на свещи, по-дълга сесия по рисуване и подписан оригинален малък отпечатък за спомен.',
-    'faq.q5': 'Къде точно отиваме?', 'faq.a5': 'Три спирки: Art Gallery Captain Nemo, A02x Studio и Punto Art Bazaar на улица „Шишман“, а накрая рисувате своя собствена картина.',
+    'faq.q5': 'Къде точно отиваме?', 'faq.a5': 'Три спирки: Art Gallery Captain Nemo, A02X Studio и Punto Art Bazaar на улица „Шишман“, а накрая рисувате своя собствена картина.',
     'faq.q6': 'Мога ли да доведа целия си екип?', 'faq.a6': 'Да. Частни групи, двойки и корпоративни тиймбилдинг събития — по заявка. Пишете ни за частни дати и групови резервации.',
     'contact.kicker': 'Контакт', 'contact.title': 'Готови ли сте да влезете?',
     'contact.sub': 'Резервирайте онлайн или ни пишете за частни дати и групови резервации.',
     'contact.subReq': 'Изпратете заявка за резервация по-долу или ни пишете за частни дати и групови резервации.',
     'contact.online': 'Резервирай онлайн', 'contact.write': 'Пиши за частна дата',
     'ch.email': 'Имейл', 'ch.phone': 'Телефон', 'ch.todo': 'предстои',
-    'foot.line': 'Art Gallery Captain Nemo · A02x Studio · Punto Art Bazaar · София, България',
+    'foot.line': 'Art Gallery Captain Nemo · A02X Studio · Punto Art Bazaar · София, България',
     'bar.from': 'От', 'bar.meta': '2,5 ч · до 8 гости', 'bar.book': 'Резервирай',
     'mail.subject': 'Резервация – Арт тур в София', 'mail.body': 'Здравей, Ивайло,\n\nБих искал(а) да резервирам: {tier}\nЖелана дата:\nБрой гости:\nЕзик (английски / български):\n\nБлагодаря!',
     'mail.private': 'Частна дата / групова резервация',
@@ -543,7 +541,7 @@ const I18N = {
 
   // With an online booking page every Book button opens it; otherwise it scrolls to the
   // booking request builder in #contact (ticket buttons preselect their evening there).
-  const bookHref = () => CONFIG.bookingUrl || '#contact';
+  const bookHref = () => CONFIG.bookingUrl || ($('#contact') ? '#contact' : '/#contact');
   // +359 87 980 7323 style for Bulgarian mobiles; other numbers just get a leading +
   const fmtPhone = n => { const d = String(n).replace(/\D/g, ''); const m = d.match(/^359(\d{2})(\d{3})(\d{4})$/); return m ? `+359 ${m[1]} ${m[2]} ${m[3]}` : '+' + d; };
   const igHandle = () => CONFIG.instagram.replace(/^@/, '').trim();
@@ -683,7 +681,7 @@ const I18N = {
       if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['route', 'collection', 'play', 'artist'].forEach(id => { const s = document.getElementById(id); if (s) secObs.observe(s); });
+  ['route', 'tickets', 'play', 'artist'].forEach(id => { const s = document.getElementById(id); if (s) secObs.observe(s); });
 
   /* ---------- Reveal on scroll ---------- */
   if (reduce || !('IntersectionObserver' in window)) {
@@ -705,8 +703,8 @@ const I18N = {
     bar.setAttribute('aria-hidden', String(!on));
     $('.btn', bar).tabIndex = on ? 0 : -1;
   };
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; updBar(); }, { threshold: 0.15 }).observe(hero);
-  new IntersectionObserver(([e]) => { atContact = e.isIntersecting; updBar(); }, { threshold: 0.05 }).observe(contact);
+  if(hero) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; updBar(); }, { threshold: 0.15 }).observe(hero);
+  if(contact) new IntersectionObserver(([e]) => { atContact = e.isIntersecting; updBar(); }, { threshold: 0.05 }).observe(contact);
 
   $('#year').textContent = new Date().getFullYear();
 
@@ -1039,6 +1037,7 @@ const I18N = {
     $('#quizGo').addEventListener('click', e => {
       e.preventDefault();
       const tk = $(result === 'night' ? '#ticket-night' : '#ticket-walk');
+      if (!tk) { location.href="/?tour="+result+"#tickets"; return; }
       tk.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       $$('.ticket').forEach(x => x.classList.remove('is-picked'));
       setTimeout(() => tk.classList.add('is-picked'), 400);

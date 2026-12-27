@@ -4,7 +4,12 @@
   const switcher = document.getElementById('studioLang');
   function choose(lang) {
     root.lang = lang === 'bg' ? 'bg' : 'en';
-    document.querySelectorAll('.prints a, [data-afterimage], [data-passage]').forEach(a => {
+    document.querySelectorAll('.order').forEach((a,i)=>{
+      const url=new URL(a.href);
+      url.searchParams.set('body',root.lang==='bg'?'Моля за размери, цена и доставка на принт № '+(i+1):'Please confirm sizes, price and delivery for print '+(i+1));
+      a.href=url.href;
+    });
+    document.querySelectorAll('.prints a:not(.order), [data-afterimage], [data-passage]').forEach(a => {
       const url = new URL(a.href);
       url.searchParams.set('lang', root.lang);
       a.href = url.href;
