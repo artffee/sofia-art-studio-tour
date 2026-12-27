@@ -1,13 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
+<script>
+(()=>{let l=new URLSearchParams(location.search).get('lang');
+try{l=l||localStorage.getItem('ivosart-lang')}catch{}
+if(l==='bg')document.documentElement.lang='bg'})();
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A02X AR — Hidden Sofia & Living Merchandise</title>
 <meta name="description" content="Explore hidden Sofia and bring A02X Kuker merchandise to life with QR-tracked camera experiences.">
 <meta name="theme-color" content="#101110"><link rel="canonical" href="https://a02xstudio.com/ar">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/ar/ar.css">
-<script src="/assets/ar/jsQR.js" defer></script><script src="/assets/ar/markers.js" defer></script><script src="/assets/ar/ar.js?v=tour27" defer></script>
+<script src="/assets/ar/jsQR.js" defer></script><script src="/assets/ar/markers.js" defer></script><script src="/assets/ar/ar.js?v=gallery28" defer></script>
 </head>
 <body>
 <header class="top"><a class="wordmark" href="/" aria-label="A02X Studio">A02X<span>STUDIO</span></a><nav><a href="#sofia" data-t="navSofia">Hidden Sofia</a><a href="#merchandise" id="merchNav" data-t="navMerch">Merchandise</a></nav><button id="lang" class="plain" aria-label="Switch language">БГ</button></header>

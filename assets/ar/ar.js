@@ -23,6 +23,9 @@ const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d',{willR
 const dialog=$('experience'), video=$('video'), overlay=$('overlay');
 function render(){
  document.documentElement.lang=lang;
+ try {localStorage.setItem('ivosart-lang',lang)}catch{}
+ document.querySelector('.wordmark').href='/?lang='+lang;
+ $('lang').setAttribute('aria-label',lang==='bg'?'Switch to English':'Превключи на български');
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);if(e.dataset.t==='heroTitle')e.style.whiteSpace='pre-line'});
  $('lang').textContent=lang==='en'?'БГ':'EN';$('close').setAttribute('aria-label',t('close'));
  $('guideLink').href='https://nemo-quests-sofia.captainnemo007.chatgpt.site/sofia.html?lang='+lang;
@@ -131,5 +134,9 @@ $('shareBtn').onclick=async()=>{if(!active)return;const url=itemUrl(active.id);t
 $('showTags').onclick=()=>{$('tagSection').hidden=false;$('tagSection').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('print').onclick=()=>window.print();
 window.addEventListener('pagehide',stopCamera);
+window.addEventListener('pageshow',event=>{
+ if (!event.persisted) return;
+ try {const saved=localStorage.getItem('ivosart-lang');if(['en','bg'].includes(saved)&&saved!==lang){lang=saved;render()}}catch{}
+});
 render();
 const i=items.find(i=>i.id===params.get('item'));if(i)openItem(i);

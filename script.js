@@ -547,6 +547,12 @@ const I18N = {
   const igHandle = () => CONFIG.instagram.replace(/^@/, '').trim();
 
   function wireLinks() {
+    $$('a[href^="/play"],a[href^="/studio"],a[href^="/ar"]').forEach(a => {
+      const url = new URL(a.href);
+      if (!['/play','/studio','/ar'].includes(url.pathname)) return;
+      url.searchParams.set('lang',lang);
+      a.setAttribute('href',url.pathname+url.search+url.hash);
+    });
     $$('[data-afterimage]').forEach(a => { a.href = '/afterimage?lang=' + lang; });
     $$('[data-passage]').forEach(a => { a.href = '/passage?lang=' + lang; });
     $$('[data-kuker]').forEach(a => { a.href = `/lost-kuker?lang=${lang}`; });
